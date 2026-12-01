@@ -15,7 +15,16 @@
       "period": "Sep – Oct 2023",
       "description": "Completed hands-on training in power supplies, sensors, controllers, motor drivers, circuit building, and robot design at the Manidweep Academy Robotics Lab under trainer Shri Manas Ranjan Mohanty (30 Sep – 01 Oct 2023).",
       "certificate": "assets/certificates/class8-basic-robotics-workshop.jpg",
-      "video": ""
+      "videos": [
+        {
+          "title": "Robotics Workshop 1",
+          "url": "https://youtu.be/e7leOACASN0?si=2ohwgv8INoI31rAC"
+        },
+        {
+          "title": "Robotics Workshop 2",
+          "url": "https://youtu.be/MrliTwngRWA?si=B1N12Zc57ySRkvPn"
+        }
+      ]
     },
     {
       "title": "Vigyan Pradarshani — Robotics Exhibition",

@@ -734,7 +734,8 @@
         const status = m.status || '';
         const subtitle = m.subtitle || m.focus || m.description || '';
         const hasCert = Boolean(m.certificate && m.certificate.trim());
-        const hasVideo = Boolean(m.video && m.video.trim());
+        const videos = getMilestoneVideos(m);
+        const hasVideo = videos.length > 0;
 
         const item = document.createElement('div');
         item.setAttribute('role', 'button');
@@ -750,10 +751,13 @@
              </button>`) : '';
 
         const videoBtnHtml = hasVideo ? `
-          <button type="button" class="btn-open-video tactile-press ripple-effect w-10 h-10 sm:w-11 sm:h-11 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-muted)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] flex items-center justify-center shrink-0 transition-colors" title="Watch showcase video" aria-label="Watch showcase video">
+          <button type="button" class="btn-open-video tactile-press ripple-effect ${videos.length > 1 ? 'px-3 gap-1.5' : 'w-10 sm:w-11'} h-10 sm:h-11 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-muted)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] flex items-center justify-center shrink-0 transition-colors" title="Watch showcase video${videos.length > 1 ? 's' : ''}" aria-label="Watch showcase video">
             <i data-lucide="play" class="w-4 h-4 translate-x-0.5"></i>
+            ${videos.length > 1 ? `<span class="font-mono text-[11px] font-medium">${videos.length}</span>` : ''}
           </button>
         ` : '';
+
+        const videoHint = videos.length > 1 ? ` & ${videos.length} videos` : (hasVideo ? ' & video' : '');
 
         item.innerHTML = `
           <span class="absolute -left-[25px] sm:-left-[33px] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full border-2 border-[var(--accent)] bg-[var(--bg)]"></span>
@@ -768,7 +772,7 @@
             ${subtitle ? `<p class="text-xs sm:text-[13px] text-[var(--text-muted)] leading-relaxed truncate">${escapeHtml(subtitle)}</p>` : ''}
             <div class="flex items-center gap-3 text-[11px] font-mono text-[var(--text-subtle)] group-hover:text-[var(--accent)] transition-colors">
               <span class="inline-flex items-center gap-1">
-                <span>View details${hasCert ? ' & certificate' : ''}${hasVideo ? ' & video' : ''}</span>
+                <span>View details${hasCert ? ' & certificate' : ''}${videoHint}</span>
                 <i data-lucide="arrow-up-right" class="w-3 h-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
               </span>
             </div>
@@ -798,6 +802,23 @@
       });
 
       container.appendChild(timeline);
+    }
+
+    function getMilestoneVideos(m) {
+      const list = [];
+      if (Array.isArray(m.videos)) {
+        m.videos.forEach((v, idx) => {
+          if (typeof v === 'string' && v.trim()) {
+            list.push({ title: `Video ${idx + 1}`, url: v.trim() });
+          } else if (v && typeof v === 'object' && v.url && v.url.trim()) {
+            list.push({ title: v.title || `Video ${idx + 1}`, url: v.url.trim() });
+          }
+        });
+      }
+      if (m.video && m.video.trim()) {
+        list.push({ title: 'Video', url: m.video.trim() });
+      }
+      return list;
     }
 
     function extractYoutubeId(url) {
@@ -857,9 +878,55 @@
       const body = document.getElementById('mediaModalBody');
 
       const hasCert = Boolean(m.certificate && m.certificate.trim());
-      const hasVideo = Boolean(m.video && m.video.trim());
+      const videos = getMilestoneVideos(m);
+      const hasVideo = videos.length > 0;
+      let activeVideoIdx = 0;
 
       titleEl.textContent = m.title || 'Milestone';
+      const videoTabBtn = tabsWrap.querySelector('[data-tab="video"]');
+      videoTabBtn.textContent = videos.length > 1 ? `Videos (${videos.length})` : 'Video';
+
+      const renderVideoSelection = () => {
+        if (!hasVideo) {
+          body.innerHTML = buildMediaPreviewHtml('video', m.title || 'Milestone', '');
+          extLink.classList.add('hidden');
+          if (window.lucide) lucide.createIcons();
+          return;
+        }
+
+        const currentVideo = videos[activeVideoIdx] || videos[0];
+        body.innerHTML = '';
+
+        if (videos.length > 1) {
+          const switcher = document.createElement('div');
+          switcher.className = 'w-full flex flex-wrap items-center justify-center gap-2';
+          videos.forEach((v, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `tactile-press px-3 py-1.5 rounded-xl text-xs font-mono border transition-all inline-flex items-center gap-1.5 ${
+              idx === activeVideoIdx
+                ? 'bg-[var(--text)] text-[var(--bg)] border-[var(--text)]'
+                : 'border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text-muted)] hover:text-[var(--text)]'
+            }`;
+            btn.innerHTML = `<i data-lucide="play" class="w-3 h-3"></i><span>${escapeHtml(v.title)}</span>`;
+            btn.addEventListener('click', () => {
+              activeVideoIdx = idx;
+              renderVideoSelection();
+            });
+            switcher.appendChild(btn);
+          });
+          body.appendChild(switcher);
+        }
+
+        const playerWrap = document.createElement('div');
+        playerWrap.className = 'w-full';
+        playerWrap.innerHTML = buildMediaPreviewHtml('video', currentVideo.title || m.title, currentVideo.url);
+        body.appendChild(playerWrap);
+
+        extLink.href = currentVideo.url;
+        extLink.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      };
 
       const renderTab = (type) => {
         document.querySelectorAll('.media-tab-btn').forEach(btn => {
@@ -894,20 +961,18 @@
 
               <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">${escapeHtml(description)}</p>
 
-              ${(hasCert || hasVideo) ? `
-                <div class="pt-2 flex flex-wrap items-center gap-2.5">
-                  ${hasCert ? `
-                    <button type="button" class="jump-cert-btn tactile-press px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] inline-flex items-center gap-2">
-                      <i data-lucide="award" class="w-3.5 h-3.5 text-[var(--accent)]"></i>
-                      <span>View Certificate</span>
-                    </button>
-                  ` : ''}
-                  <button type="button" class="jump-video-btn tactile-press px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] inline-flex items-center gap-2">
-                    <i data-lucide="play" class="w-3.5 h-3.5 text-[var(--accent)]"></i>
-                    <span>${hasVideo ? 'Watch Video' : 'Video (Pending)'}</span>
+              <div class="pt-2 flex flex-wrap items-center gap-2.5">
+                ${hasCert ? `
+                  <button type="button" class="jump-cert-btn tactile-press px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] inline-flex items-center gap-2">
+                    <i data-lucide="award" class="w-3.5 h-3.5 text-[var(--accent)]"></i>
+                    <span>View Certificate</span>
                   </button>
-                </div>
-              ` : ''}
+                ` : ''}
+                <button type="button" class="jump-video-btn tactile-press px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] inline-flex items-center gap-2">
+                  <i data-lucide="play" class="w-3.5 h-3.5 text-[var(--accent)]"></i>
+                  <span>${videos.length > 1 ? `Watch Videos (${videos.length})` : (hasVideo ? 'Watch Video' : 'Video (Pending)')}</span>
+                </button>
+              </div>
             </div>
           `;
           body.querySelector('.jump-cert-btn')?.addEventListener('click', () => renderTab('certificate'));
@@ -916,8 +981,13 @@
           return;
         }
 
-        const url = type === 'video' ? m.video : m.certificate;
-        body.innerHTML = buildMediaPreviewHtml(type, m.title || 'Milestone', url);
+        if (type === 'video') {
+          renderVideoSelection();
+          return;
+        }
+
+        const url = m.certificate;
+        body.innerHTML = buildMediaPreviewHtml('certificate', m.title || 'Milestone', url);
 
         if (url && url.trim()) {
           extLink.href = url;
@@ -931,7 +1001,7 @@
       tabsWrap.classList.remove('hidden');
       tabsWrap.querySelector('[data-tab="description"]').onclick = () => renderTab('description');
       tabsWrap.querySelector('[data-tab="certificate"]').onclick = () => renderTab('certificate');
-      tabsWrap.querySelector('[data-tab="video"]').onclick = () => renderTab('video');
+      videoTabBtn.onclick = () => renderTab('video');
 
       renderTab(initialType);
       modal.classList.remove('hidden');
