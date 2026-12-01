@@ -10,28 +10,28 @@
   "milestones": [
     {
       "title": "Basic Robotics Workshop",
-      "subtitle": "Manidweep Academy • Robo Disha (Class VIII-C)",
+      "subtitle": "Manidweep Academy × Robo Disha • Class 8th",
       "status": "Completed",
-      "period": "Sep–Oct 2023",
-      "description": "Completed practical training on power supply, sensors, controllers, drivers, circuit building, and robot designing at Manidweep Academy's Robotics Lab under trainer Shri Manas Ranjan Mohanty (30 Sep – 01 Oct 2023).",
+      "period": "Sep – Oct 2023",
+      "description": "Completed hands-on training in power supplies, sensors, controllers, motor drivers, circuit building, and robot design at the Manidweep Academy Robotics Lab under trainer Shri Manas Ranjan Mohanty (30 Sep – 01 Oct 2023).",
       "certificate": "assets/certificates/class8-basic-robotics-workshop.jpg",
       "video": ""
     },
     {
-      "title": "Vigyan Pradarshani — Robotics",
-      "subtitle": "Jrimbhikgram Mahotsav • Samagra Bharat (Nyas), Jamui",
+      "title": "Vigyan Pradarshani — Robotics Exhibition",
+      "subtitle": "Jrimbhikgram Mahotsav • Shri Krishna Singh Stadium, Jamui",
       "status": "Certified",
       "period": "Nov 2023",
-      "description": "Represented Manidweep Academy, Jamui in the Vigyan Pradarshani (Robotics) program at Jrimbhikgram Mahotsav 2023, Shri Krishna Singh Stadium, Jamui (02–05 November 2023, Sr. No. JM/342).",
+      "description": "Represented Manidweep Academy, Jamui in the Robotics Science Exhibition (Vigyan Pradarshani) organized by Samagra Bharat (Nyas) during Jrimbhikgram Mahotsav 2023 (02–05 Nov 2023, Sr. No. JM/342).",
       "certificate": "assets/certificates/class8-jrimbhikgram-robotics.jpg",
       "video": ""
     },
     {
-      "title": "Save Water, Save Earth",
-      "subtitle": "HESCO & Namami Gange • Class VIII-C",
-      "status": "Talented Honor",
+      "title": "Save Water, Save Earth — Talented Honor",
+      "subtitle": "HESCO & Namami Gange • Class 8th",
+      "status": "Honored",
       "period": "Class 8th",
-      "description": "Awarded Certificate of Participation with Talented Honor in the HESCO and Namami Gange 'Save Water, Save Earth' initiative.",
+      "description": "Awarded the Certificate of Participation with Talented Honor under the HESCO and Namami Gange 'Save Water, Save Earth' environmental initiative.",
       "certificate": "assets/certificates/class8-namami-gange-hesco.jpg",
       "video": ""
     }
