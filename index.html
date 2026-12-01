@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Divesh Kumar — Personal Website, Lab &amp; Catalog</title>
-  <meta name="description" content="Personal website and engineering workbench of Divesh Kumar (@missionjee) — Class 11th PCM student, builder, and problem solver." />
+  <title>Divesh Kumar — Personal Website</title>
+  <meta name="description" content="Personal website and portfolio of Divesh Kumar (@missionjee)." />
 
   <!-- Favicon -->
   <link rel="icon" href="assets/avatar.png" type="image/png" />
@@ -13,13 +13,14 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <!-- Supabase JS CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- GSAP Motion Engine -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 
-  <!-- Google Fonts: Editorial Serif + Clean Sans + Minimalist Mono -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -27,752 +28,498 @@
       theme: {
         extend: {
           fontFamily: {
-            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace']
-          },
-          colors: {
-            paper: {
-              DEFAULT: '#fbfaf8',
-              surface: '#ffffff',
-              muted: '#f4f1ea',
-              border: '#e7e2d9',
-              dark: '#121211',
-              darkSurface: '#191816',
-              darkMuted: '#24221f',
-              darkBorder: '#35322d'
-            },
-            terracotta: {
-              DEFAULT: '#c2410c',
-              hover: '#9a3412',
-              soft: '#fff7ed',
-              darkSoft: '#2d1810'
-            }
           }
         }
       }
-    }
+    };
   </script>
 
   <style>
     :root {
-      --bg-color: #fbfaf8;
-      --surface-color: #ffffff;
-      --surface-muted: #f4f1ea;
-      --border-color: #e7e2d9;
-      --border-subtle: #eeeae2;
-      --text-main: #1c1917;
-      --text-muted: #78716c;
-      --text-light: #a8a29e;
-      --accent: #c2410c;
-      --accent-soft: #fff7ed;
-      --grid-line: rgba(0, 0, 0, 0.038);
+      --bg: #fafafa;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-solid: #ffffff;
+      --surface-muted: #f4f4f5;
+      --border: rgba(24, 24, 27, 0.09);
+      --border-strong: rgba(24, 24, 27, 0.2);
+      --text: #09090b;
+      --text-muted: #52525b;
+      --text-subtle: #71717a;
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.09);
+      --spotlight: rgba(79, 70, 229, 0.11);
     }
 
     html.dark {
-      --bg-color: #121211;
-      --surface-color: #191816;
-      --surface-muted: #24221f;
-      --border-color: #35322d;
-      --border-subtle: #292723;
-      --text-main: #f5f2eb;
-      --text-muted: #a8a29e;
-      --text-light: #78716c;
-      --accent: #ea580c;
-      --accent-soft: #2d1810;
-      --grid-line: rgba(255, 255, 255, 0.038);
+      --bg: #070709;
+      --surface: rgba(17, 17, 21, 0.72);
+      --surface-solid: #111115;
+      --surface-muted: #18181d;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #fafafa;
+      --text-muted: #a1a1aa;
+      --text-subtle: #71717a;
+      --accent: #818cf8;
+      --accent-soft: rgba(129, 140, 248, 0.12);
+      --spotlight: rgba(129, 140, 248, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
-      background-image: 
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 32px 32px;
+      overflow-x: hidden;
+      transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
     }
 
-    .font-serif-headline {
-      font-family: 'Instrument Serif', Georgia, serif;
+    /* Glassmorphic Tactile Surface */
+    .glass-panel {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
     }
 
-    .editorial-border {
-      border: 1px solid var(--border-color);
-    }
-
-    .editorial-border-bottom {
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .editorial-border-top {
-      border-top: 1px solid var(--border-color);
-    }
-
-    .editorial-card {
-      background-color: var(--surface-color);
-      border: 1px solid var(--border-color);
-      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .editorial-card:hover {
-      border-color: var(--text-main);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.08);
-    }
-
-    html.dark .editorial-card:hover {
-      box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.45);
-    }
-
-    .btn-editorial {
-      background-color: var(--text-main);
-      color: var(--bg-color);
-      transition: opacity 0.2s ease, transform 0.15s ease;
-    }
-    .btn-editorial:hover {
-      opacity: 0.9;
-      transform: translateY(-1px);
-    }
-
-    .btn-outline {
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      background-color: var(--surface-color);
-      transition: all 0.2s ease;
-    }
-    .btn-outline:hover {
-      border-color: var(--text-main);
-      background-color: var(--surface-muted);
-    }
-
-    /* Technical Drafting Crosshairs */
-    .crosshair-corner {
+    .tactile-card {
       position: relative;
-    }
-    .crosshair-corner::before,
-    .crosshair-corner::after {
-      content: '+';
-      position: absolute;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--text-light);
-      pointer-events: none;
-      line-height: 1;
-    }
-    .crosshair-corner::before {
-      top: 6px;
-      left: 7px;
-    }
-    .crosshair-corner::after {
-      bottom: 6px;
-      right: 7px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      transition:
+        border-color 0.25s ease,
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.35s ease;
+      overflow: hidden;
     }
 
-    /* Animated pulse dot */
-    @keyframes pulse-ring {
-      0% { transform: scale(0.95); opacity: 0.8; }
-      50% { transform: scale(1.4); opacity: 0; }
-      100% { transform: scale(0.95); opacity: 0; }
-    }
-    .pulse-indicator {
-      position: relative;
-    }
-    .pulse-indicator::after {
+    .tactile-card::before {
       content: '';
       position: absolute;
-      inset: -3px;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        var(--spotlight),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: 0;
+    }
+
+    .tactile-card:hover::before,
+    .tactile-card.is-touching::before {
+      opacity: 1;
+    }
+
+    .tactile-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.35);
+    }
+
+    .tactile-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Tactile press feedback */
+    .tactile-press {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    }
+    .tactile-press:active {
+      transform: scale(0.965);
+    }
+
+    /* Touch / Click Ripple */
+    .ripple-effect {
+      position: relative;
+      overflow: hidden;
+    }
+    .ripple-wave {
+      position: absolute;
       border-radius: 9999px;
-      border: 1.5px solid var(--accent);
-      animation: pulse-ring 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+      background: currentColor;
+      opacity: 0.18;
+      transform: scale(0);
+      pointer-events: none;
+      animation: ripple-expand 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-
-    /* Wave visualizer animation */
-    @keyframes wave-bar {
-      0%, 100% { height: 18%; }
-      50% { height: 95%; }
-    }
-
-    /* Custom range input styling */
-    input[type=range] {
-      accent-color: var(--accent);
-    }
-
-    /* Flow connection dashed lines */
-    .flow-line {
-      stroke-dasharray: 4, 4;
-      animation: dash-anim 20s linear infinite;
-    }
-    @keyframes dash-anim {
+    @keyframes ripple-expand {
       to {
-        stroke-dashoffset: -100;
+        transform: scale(3.2);
+        opacity: 0;
+      }
+    }
+
+    /* Orbital Motion Rings */
+    @keyframes orbit-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes orbit-spin-reverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .animate-orbit-slow {
+      animation: orbit-spin 28s linear infinite;
+    }
+    .animate-orbit-reverse {
+      animation: orbit-spin-reverse 20s linear infinite;
+    }
+
+    /* Subtle masked gradient text */
+    .hero-gradient-text {
+      background: linear-gradient(135deg, var(--text) 30%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 9999px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-orbit-slow,
+      .animate-orbit-reverse {
+        animation: none !important;
       }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-stone-200 selection:text-stone-900 dark:selection:bg-stone-800 dark:selection:text-stone-100">
+<body class="min-h-screen flex flex-col selection:bg-indigo-500/20 selection:text-indigo-400">
 
-  <!-- ==================== HEADER / MASTHEAD ==================== -->
-  <header class="sticky top-0 z-40 bg-[var(--bg-color)]/95 backdrop-blur-md editorial-border-bottom transition-colors">
-    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-18 py-3.5 flex items-center justify-between">
-      
-      <!-- Monogram & Identity -->
-      <a href="#top" class="flex items-center gap-3.5 group focus:outline-none">
-        <div class="w-10 h-10 rounded-md border border-[var(--border-color)] bg-[var(--surface-color)] flex items-center justify-center font-serif-headline text-2xl text-[var(--text-main)] group-hover:border-[var(--text-main)] transition-colors shadow-sm">
-          D
+  <!-- Top Scroll Progress Line -->
+  <div class="fixed top-0 left-0 right-0 h-[2px] z-50 pointer-events-none bg-transparent">
+    <div id="scrollProgressBar" class="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-indigo-500 via-sky-400 to-indigo-400"></div>
+  </div>
+
+  <!-- Ambient Interactive Motion Graphics Backdrop -->
+  <canvas id="ambientMotionCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-75 dark:opacity-85"></canvas>
+
+  <!-- Floating Glass Header -->
+  <header class="sticky top-0 z-40 pt-4 px-4 sm:px-6 pointer-events-none">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3 pointer-events-auto glass-panel rounded-2xl px-4 py-2.5 shadow-sm">
+      <!-- Monogram & Name -->
+      <a href="#overview" class="flex items-center gap-3 group tactile-press focus:outline-none">
+        <div class="relative w-9 h-9 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-solid)] flex items-center justify-center font-display font-semibold text-base text-[var(--text)] overflow-hidden group-hover:border-[var(--accent)] transition-colors">
+          <span class="relative z-10">D</span>
+          <span class="absolute inset-0 bg-gradient-to-tr from-indigo-500/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></span>
         </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-serif-headline text-2xl tracking-tight text-[var(--text-main)] block leading-none" id="headerName">Divesh Kumar</span>
-            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-mono border border-[var(--border-color)] bg-[var(--surface-muted)] text-[var(--text-muted)]">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block pulse-indicator"></span>
-              <span>PCM 11</span>
-            </span>
-          </div>
-          <span class="text-[11px] font-mono text-[var(--text-muted)] tracking-wider uppercase mt-1 block">Student &bull; Builder &bull; India</span>
+        <div class="leading-tight">
+          <span id="headerName" class="font-display font-medium text-sm sm:text-base tracking-tight text-[var(--text)] block">Divesh Kumar</span>
+          <span id="headerHandle" class="font-mono text-[10px] text-[var(--text-subtle)] tracking-wider block">@missionjee</span>
         </div>
       </a>
 
-      <!-- Clean Typographic Navigation -->
-      <nav class="hidden md:flex items-center gap-6 text-xs font-medium tracking-wide">
-        <a href="#about" class="text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors">About</a>
-        <a href="#physics-lab" class="text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors flex items-center gap-1">
-          <i data-lucide="activity" class="w-3.5 h-3.5 text-[var(--accent)]"></i>
-          <span>Physics Lab</span>
-        </a>
-        <a href="#milestones" class="text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors">Milestones</a>
-        <a href="#projects" class="text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors flex items-center gap-1.5">
+      <!-- Pill Navigation -->
+      <nav class="hidden md:flex items-center gap-1 p-1 rounded-xl bg-[var(--surface-muted)] border border-[var(--border)] text-xs font-medium" aria-label="Primary Navigation">
+        <a href="#overview" data-nav="overview" class="nav-pill px-3.5 py-1.5 rounded-lg text-[var(--text)] bg-[var(--surface-solid)] shadow-sm transition-all">Overview</a>
+        <a href="#milestones" data-nav="milestones" class="nav-pill px-3.5 py-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text)] transition-all">Journey</a>
+        <a href="#projects" data-nav="projects" class="nav-pill px-3.5 py-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text)] transition-all flex items-center gap-1.5">
           <span>Projects</span>
-          <span id="navCountBadge" class="text-[10px] font-mono px-1.5 py-0.2 rounded border border-[var(--border-color)] text-[var(--text-muted)]">0</span>
+          <span id="navCountBadge" class="font-mono text-[10px] px-1.5 py-0.2 rounded-md bg-[var(--accent-soft)] text-[var(--accent)]">0</span>
         </a>
-        <a href="#method" class="text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors">Method</a>
-        <a href="#contact" class="text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors">Contact</a>
+        <a href="#contact" data-nav="contact" class="nav-pill px-3.5 py-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text)] transition-all">Contact</a>
       </nav>
 
       <!-- Right Controls -->
-      <div class="flex items-center gap-3">
-        <!-- Minimalist Theme Switcher -->
-        <button type="button" id="themeToggleBtn" class="p-2 rounded-md border border-[var(--border-color)] bg-[var(--surface-color)] text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--text-main)] transition-all" title="Toggle Theme">
+      <div class="flex items-center gap-2">
+        <button type="button" id="themeToggleBtn" class="tactile-press ripple-effect w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--surface-solid)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--border-strong)]" title="Toggle theme" aria-label="Toggle theme">
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
           <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
         </button>
 
-        <a href="https://github.com/missionjee" target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-md border border-[var(--border-color)] bg-[var(--surface-color)] text-xs font-mono text-[var(--text-main)] hover:border-[var(--text-main)] transition-all shadow-sm">
-          <i data-lucide="github" class="w-3.5 h-3.5 text-[var(--text-muted)]"></i>
-          <span>@missionjee</span>
+        <a id="headerGithubLink" href="https://github.com/missionjee" target="_blank" rel="noopener noreferrer" class="magnetic-btn tactile-press ripple-effect hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface-solid)] text-xs font-mono text-[var(--text)] hover:border-[var(--border-strong)]">
+          <i data-lucide="github" class="w-3.5 h-3.5 text-[var(--accent)]"></i>
+          <span>GitHub</span>
         </a>
+
+        <!-- Mobile Menu Button -->
+        <button type="button" id="mobileMenuBtn" class="md:hidden tactile-press w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--surface-solid)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text)]" aria-label="Toggle navigation menu">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="md:hidden max-w-5xl mx-auto mt-2 hidden pointer-events-auto">
+      <div class="glass-panel rounded-2xl p-2 flex flex-col gap-1 text-xs font-medium shadow-lg">
+        <a href="#overview" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-[var(--text)] hover:bg-[var(--surface-muted)]">Overview</a>
+        <a href="#milestones" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-muted)]">Journey &amp; Milestones</a>
+        <a href="#projects" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-muted)] flex items-center justify-between">
+          <span>Projects &amp; Utilities</span>
+          <span id="mobileNavCountBadge" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[var(--accent-soft)] text-[var(--accent)]">0</span>
+        </a>
+        <a href="#contact" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-muted)]">Contact</a>
       </div>
     </div>
   </header>
 
   <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-5 sm:px-8 py-10 sm:py-14 space-y-20">
+  <main class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-5 sm:px-8 pt-10 pb-20 space-y-24 sm:space-y-28">
 
-    <!-- HERO SECTION: EDITORIAL LETTER & IDENTITY -->
-    <section id="top" class="space-y-8 pt-2">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
-        
-        <!-- Left: Typographic Introduction -->
-        <div class="md:col-span-8 space-y-6">
-          <div class="inline-flex items-center gap-2.5 px-2.5 py-1 rounded-md border border-[var(--border-color)] bg-[var(--surface-color)] text-xs font-mono tracking-wider text-[var(--text-muted)] uppercase shadow-sm">
-            <span class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
-            <span>Academic Track &bull; Class 11th PCM (IIT-JEE)</span>
-            <span class="text-[var(--border-color)]">|</span>
-            <span class="text-[var(--text-light)]">India</span>
-          </div>
+    <!-- HERO / OVERVIEW -->
+    <section id="overview" class="pt-4 sm:pt-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-          <h1 class="font-serif-headline text-4xl sm:text-6xl text-[var(--text-main)] leading-[1.08] tracking-tight">
-            Curious student, analytical thinker, and independent software toolmaker.
-          </h1>
-
-          <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-2xl" id="heroBio">
-            I am Divesh Kumar, currently studying in Class 11th with Physics, Chemistry, and Mathematics. 
-            I look at computing not as a theoretical novelty, but as a practical workbench — building functional Android utilities, web security tools, and interactive systems alongside my daily academic preparation.
-          </p>
-
-          <div class="flex flex-wrap items-center gap-3 pt-2 text-xs font-medium">
-            <a href="#projects" class="btn-editorial px-5 py-2.5 rounded-md flex items-center gap-2 shadow-sm">
-              <span>View Projects Catalog</span>
-              <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
-            </a>
-
-            <a href="#physics-lab" class="btn-outline px-4 py-2.5 rounded-md flex items-center gap-2 shadow-sm">
-              <i data-lucide="cpu" class="w-3.5 h-3.5 text-[var(--accent)]"></i>
-              <span>Open Physics Lab</span>
-            </a>
-
-            <a href="#contact" class="btn-outline px-4 py-2.5 rounded-md flex items-center gap-2 shadow-sm">
-              <i data-lucide="mail" class="w-3.5 h-3.5 text-[var(--text-muted)]"></i>
-              <span>Get in Touch</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Right: Real Portrait with Human Tactile Styling & Technical Stamp -->
-        <div class="md:col-span-4 flex flex-col items-start md:items-end">
-          <div class="p-2.5 bg-[var(--surface-color)] editorial-border rounded-lg shadow-sm crosshair-corner w-full sm:w-auto">
-            <div class="relative w-full sm:w-56 h-56 rounded overflow-hidden bg-[var(--surface-muted)] border border-[var(--border-color)]">
-              <img src="assets/avatar.png" alt="Divesh Kumar" class="w-full h-full object-cover filter contrast-[1.03]" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'" />
-              
-              <!-- Subtle blueprint overlay tag -->
-              <div class="absolute bottom-2 left-2 bg-black/65 backdrop-blur-sm text-white px-2 py-0.5 rounded text-[10px] font-mono border border-white/20">
-                CLASS 11 PCM
-              </div>
-            </div>
-
-            <div class="mt-3 px-1 flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
-              <div class="flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                <span>DIVESH KUMAR</span>
-              </div>
-              <span class="text-[var(--text-light)]">STUDENT ARCHIVE</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Understated Editorial Metrics Bar with Blueprint Accents -->
-      <div class="editorial-border rounded-lg p-5 bg-[var(--surface-color)] grid grid-cols-2 sm:grid-cols-4 gap-6 text-xs shadow-sm">
-        <div class="space-y-1">
-          <div class="flex items-center gap-1.5 text-[var(--text-light)] font-mono text-[11px] uppercase">
-            <i data-lucide="book-open" class="w-3 h-3 text-[var(--accent)]"></i>
-            <span>Curriculum</span>
-          </div>
-          <span class="font-semibold text-[var(--text-main)] block text-sm">Class 11th (PCM)</span>
-          <span class="text-[11px] text-[var(--text-muted)] block">Physics &bull; Chemistry &bull; Math</span>
-        </div>
-
-        <div class="space-y-1">
-          <div class="flex items-center gap-1.5 text-[var(--text-light)] font-mono text-[11px] uppercase">
-            <i data-lucide="target" class="w-3 h-3 text-[var(--accent)]"></i>
-            <span>Focus Track</span>
-          </div>
-          <span class="font-semibold text-[var(--text-main)] block text-sm">IIT-JEE Aspirant</span>
-          <span class="text-[11px] text-[var(--text-muted)] block">CBSE 10th Completed</span>
-        </div>
-
-        <div class="space-y-1">
-          <div class="flex items-center gap-1.5 text-[var(--text-light)] font-mono text-[11px] uppercase">
-            <i data-lucide="terminal" class="w-3 h-3 text-[var(--accent)]"></i>
-            <span>Workbench</span>
-          </div>
-          <span class="font-semibold text-[var(--text-main)] block text-sm">Android &bull; Web &bull; Crypto</span>
-          <span class="text-[11px] text-[var(--text-muted)] block">AI-Augmented Prototyping</span>
-        </div>
-
-        <div class="space-y-1">
-          <div class="flex items-center gap-1.5 text-[var(--text-light)] font-mono text-[11px] uppercase">
-            <i data-lucide="git-branch" class="w-3 h-3 text-[var(--accent)]"></i>
-            <span>Code Status</span>
-          </div>
-          <span class="font-semibold text-[var(--text-main)] block text-sm">Public &bull; Open Source</span>
-          <span class="text-[11px] text-[var(--text-muted)] block">GitHub @missionjee</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== INTERACTIVE PCM COMPUTATIONAL LAB ==================== -->
-    <section id="physics-lab" class="space-y-6 pt-4 editorial-border-top">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <div class="inline-flex items-center gap-2 text-xs font-mono text-[var(--accent)] uppercase tracking-wider">
-            <i data-lucide="atom" class="w-3.5 h-3.5"></i>
-            <span>Interactive Graphic Workbench</span>
-          </div>
-          <h2 class="font-serif-headline text-3xl sm:text-4xl text-[var(--text-main)] mt-1">PCM Computational Lab</h2>
-          <p class="text-xs text-[var(--text-muted)] mt-1 max-w-xl">
-            Real-time interactive mathematical and physical simulations written in pure HTML5 Canvas. Experience harmonic oscillator knots, standing wave superposition, and Keplerian orbital fields.
-          </p>
-        </div>
-
-        <!-- Simulation Mode Switcher -->
-        <div class="flex items-center p-1 rounded-md border border-[var(--border-color)] bg-[var(--surface-color)] text-xs font-mono" id="simModeGroup">
-          <button type="button" data-sim="lissajous" class="sim-mode-btn px-2.5 py-1 rounded font-medium bg-[var(--text-main)] text-[var(--bg-color)] transition-all">
-            Lissajous
-          </button>
-          <button type="button" data-sim="standing-wave" class="sim-mode-btn px-2.5 py-1 rounded font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] transition-all">
-            Standing Waves
-          </button>
-          <button type="button" data-sim="gravity-field" class="sim-mode-btn px-2.5 py-1 rounded font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] transition-all">
-            Orbital Field
-          </button>
-        </div>
-      </div>
-
-      <!-- Interactive Canvas Board -->
-      <div class="editorial-card rounded-lg overflow-hidden crosshair-corner shadow-sm border border-[var(--border-color)] bg-[var(--surface-color)]">
-        
-        <!-- Canvas Status & Telemetry Header -->
-        <div class="p-3 sm:px-5 border-b border-[var(--border-color)] bg-[var(--surface-muted)] flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-          <div class="flex items-center gap-3">
-            <span class="inline-flex items-center gap-1.5 text-[var(--text-main)] font-semibold">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span id="canvasSimTitle">Lissajous Resonance Knot</span>
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-7">
+          <div class="hero-stagger inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] backdrop-blur-md text-[11px] font-mono text-[var(--text-muted)]">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-[var(--accent)]"></span>
             </span>
-            <span class="text-[var(--border-color)]">|</span>
-            <span class="text-[var(--text-muted)] hidden sm:inline" id="canvasSimFormula">x = A·sin(3t + δ), y = B·sin(2t)</span>
+            <span id="heroStatusText">@missionjee &bull; Personal Space</span>
           </div>
 
-          <div class="flex items-center gap-4 text-[11px] text-[var(--text-muted)]">
-            <span>FPS: <strong id="simFps" class="font-mono text-[var(--text-main)]">60</strong></span>
-            <span>PHASE: <strong id="simPhaseReadout" class="font-mono text-[var(--accent)]">0.00 rad</strong></span>
-            <button type="button" id="simPauseBtn" class="px-2 py-0.5 rounded border border-[var(--border-color)] bg-[var(--surface-color)] hover:border-[var(--text-main)] text-[var(--text-main)]">
-              Pause
-            </button>
+          <div class="space-y-3 overflow-hidden">
+            <h1 id="heroTitle" class="hero-stagger font-display text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.05] hero-gradient-text">
+              Divesh Kumar
+            </h1>
+            <p id="heroTagline" class="hero-stagger font-display text-lg sm:text-xl text-[var(--text-muted)] font-normal hidden"></p>
+          </div>
+
+          <p id="heroBio" class="hero-stagger text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-xl">
+            Minimal workspace cleared and ready — profile details, journey milestones, and selected builds will appear here soon.
+          </p>
+
+          <div class="hero-stagger flex flex-wrap items-center gap-3 pt-1">
+            <a href="#projects" class="magnetic-btn tactile-press ripple-effect px-5 py-2.5 rounded-xl bg-[var(--text)] text-[var(--bg)] text-xs font-medium inline-flex items-center gap-2 shadow-sm hover:opacity-90">
+              <span>Explore Projects</span>
+              <i data-lucide="arrow-down-right" class="w-3.5 h-3.5"></i>
+            </a>
+
+            <a href="#milestones" class="magnetic-btn tactile-press ripple-effect px-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] text-xs font-medium inline-flex items-center gap-2 hover:border-[var(--border-strong)]">
+              <i data-lucide="compass" class="w-3.5 h-3.5 text-[var(--accent)]"></i>
+              <span>Journey</span>
+            </a>
+
+            <a href="#contact" class="magnetic-btn tactile-press ripple-effect px-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] text-xs font-medium inline-flex items-center gap-2 hover:border-[var(--border-strong)]">
+              <i data-lucide="send" class="w-3.5 h-3.5 text-[var(--text-muted)]"></i>
+              <span>Contact</span>
+            </a>
           </div>
         </div>
 
-        <!-- The Canvas viewport -->
-        <div class="relative w-full h-72 sm:h-80 bg-[var(--bg-color)] overflow-hidden cursor-crosshair">
-          <canvas id="physicsCanvas" class="w-full h-full block"></canvas>
+        <!-- Right Interactive Motion Frame -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div id="tiltAvatarCard" class="hero-stagger tactile-card tilt-surface rounded-3xl p-4 sm:p-5 w-full max-w-[300px] sm:max-w-[320px] shadow-xl">
+            <!-- Motion Orbital SVG Accent -->
+            <div class="relative aspect-square rounded-2xl overflow-hidden bg-[var(--surface-muted)] border border-[var(--border)] flex items-center justify-center">
+              <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-45 animate-orbit-slow" viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="100" r="86" stroke="currentColor" stroke-width="0.6" stroke-dasharray="4 6" class="text-[var(--accent)]" />
+              </svg>
+              <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-30 animate-orbit-reverse" viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="100" r="70" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 8" class="text-[var(--text-muted)]" />
+              </svg>
 
-          <!-- Interactive Overlay Hint -->
-          <div class="absolute bottom-3 left-4 pointer-events-none text-[10px] font-mono text-[var(--text-light)] bg-[var(--surface-color)]/80 px-2 py-1 rounded border border-[var(--border-color)] backdrop-blur-sm">
-            Drag mouse or touch to perturb vector coordinates
-          </div>
-        </div>
-
-        <!-- Controls Footer -->
-        <div class="p-4 sm:px-6 border-t border-[var(--border-color)] bg-[var(--surface-color)] grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono">
-          <div class="space-y-1.5">
-            <div class="flex justify-between text-[11px]">
-              <span class="text-[var(--text-muted)]">Frequency Ratio (a:b)</span>
-              <span id="ratioLabel" class="text-[var(--text-main)] font-semibold">3 : 2</span>
+              <img
+                src="assets/avatar.png"
+                alt="Divesh Kumar"
+                class="w-full h-full object-cover relative z-10 transition-transform duration-500 ease-out hover:scale-[1.03]"
+                onerror="this.style.display='none'"
+              />
             </div>
-            <input type="range" id="ratioSlider" min="1" max="7" value="3" step="1" class="w-full h-1.5 bg-[var(--surface-muted)] rounded-lg appearance-none cursor-pointer" />
-          </div>
 
-          <div class="space-y-1.5">
-            <div class="flex justify-between text-[11px]">
-              <span class="text-[var(--text-muted)]">Phase Velocity (&omega;)</span>
-              <span id="speedLabel" class="text-[var(--text-main)] font-semibold">1.0x</span>
+            <div class="mt-4 flex items-center justify-between px-1">
+              <div>
+                <span id="cardName" class="font-display text-sm font-medium text-[var(--text)] block">Divesh Kumar</span>
+                <span id="cardLocation" class="font-mono text-[10px] text-[var(--text-subtle)] uppercase tracking-wider">@missionjee</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text-muted)]">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                <span>Active</span>
+              </span>
             </div>
-            <input type="range" id="speedSlider" min="0.2" max="3" value="1.0" step="0.1" class="w-full h-1.5 bg-[var(--surface-muted)] rounded-lg appearance-none cursor-pointer" />
-          </div>
-
-          <div class="space-y-1.5">
-            <div class="flex justify-between text-[11px]">
-              <span class="text-[var(--text-muted)]">Trail Persistence</span>
-              <span id="trailLabel" class="text-[var(--text-main)] font-semibold">Medium</span>
-            </div>
-            <input type="range" id="trailSlider" min="0.05" max="0.4" value="0.15" step="0.02" class="w-full h-1.5 bg-[var(--surface-muted)] rounded-lg appearance-none cursor-pointer" />
           </div>
         </div>
 
       </div>
     </section>
 
-    <!-- ==================== ACADEMIC MILESTONES & PCM SPECTRUM ==================== -->
-    <section id="milestones" class="space-y-6 pt-4 editorial-border-top">
-      <div class="flex items-baseline justify-between">
-        <div>
-          <span class="font-mono text-[11px] text-[var(--accent)] uppercase tracking-wider block">Academic Ledger</span>
-          <h2 class="font-serif-headline text-3xl sm:text-4xl text-[var(--text-main)] mt-1">Journey &amp; Milestones</h2>
+    <!-- ==================== JOURNEY & MILESTONES ==================== -->
+    <section id="milestones" class="scroll-reveal space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--border)] pb-5">
+        <div class="space-y-1.5">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)] block">01 &bull; Timeline</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text)]">Journey &amp; Milestones</h2>
         </div>
-        <span class="text-xs font-mono text-[var(--text-light)] hidden sm:block">CBSE Board &bull; India</span>
+        <span id="milestoneCountLabel" class="font-mono text-xs text-[var(--text-subtle)]">0 Entries</span>
       </div>
 
-      <!-- Ledger Table -->
-      <div class="editorial-border rounded-lg overflow-hidden bg-[var(--surface-color)] divide-y divide-[var(--border-color)] shadow-sm">
-        
-        <!-- Milestone 1: 11th PCM -->
-        <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="space-y-1">
-            <div class="flex items-center gap-2.5">
-              <span class="font-mono text-xs font-bold text-[var(--accent)]">01</span>
-              <h3 class="font-serif-headline text-2xl text-[var(--text-main)]">Class 11th (PCM)</h3>
-              <span class="px-2 py-0.5 text-[10px] font-mono border border-[var(--border-color)] rounded text-[var(--accent)] bg-[var(--accent-soft)] font-medium">Currently Studying</span>
-            </div>
-            <p class="text-xs text-[var(--text-muted)] pl-6">Focusing on Physics, Chemistry, and Mathematics for national engineering entrance (IIT-JEE).</p>
-          </div>
-          <div class="pl-6 sm:pl-0 text-right">
-            <span class="font-mono text-xs text-[var(--text-light)] block">Session 2026–27</span>
-            <span class="font-mono text-[11px] text-[var(--accent)]">Enrolled &bull; In Progress</span>
-          </div>
+      <!-- Dynamic Timeline Container -->
+      <div id="milestonesContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== PROJECTS & UTILITIES ==================== -->
+    <section id="projects" class="scroll-reveal space-y-7">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[var(--border)] pb-5">
+        <div class="space-y-1.5">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)] block">02 &bull; Directory</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text)]">Projects &amp; Utilities</h2>
         </div>
 
-        <!-- Milestone 2: 10th CBSE -->
-        <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="space-y-1">
-            <div class="flex items-center gap-2.5">
-              <span class="font-mono text-xs font-bold text-[var(--text-muted)]">02</span>
-              <h3 class="font-serif-headline text-2xl text-[var(--text-main)]">Class 10th (CBSE)</h3>
-              <span class="px-2 py-0.5 text-[10px] font-mono border border-[var(--border-color)] rounded text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 font-medium">Completed</span>
-            </div>
-            <p class="text-xs text-[var(--text-muted)] pl-6">Completed Secondary School Examination under the Central Board of Secondary Education.</p>
-          </div>
-          <div class="pl-6 sm:pl-0 text-right">
-            <span class="font-mono text-xs text-[var(--text-light)] block">Year 2025–26</span>
-            <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">CBSE Certificate Verified</span>
-          </div>
+        <!-- Search Control -->
+        <div id="projectControlsWrap" class="relative w-full sm:w-64">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-[var(--text-subtle)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            type="text"
+            id="projectSearchInput"
+            placeholder="Search projects..."
+            class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] backdrop-blur-md text-xs text-[var(--text)] placeholder-[var(--text-subtle)] focus:outline-none focus:border-[var(--accent)] transition-colors"
+          />
         </div>
-
       </div>
 
-      <!-- PCM Core Knowledge Matrix (Visual Technical Cards) -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-        <!-- Physics -->
-        <div class="editorial-card rounded-lg p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="font-mono text-xs text-[var(--accent)] font-semibold">PHYSICS 11</span>
-            <i data-lucide="compass" class="w-4 h-4 text-[var(--accent)]"></i>
-          </div>
-          <h4 class="font-serif-headline text-xl text-[var(--text-main)]">Mechanics &amp; Oscillations</h4>
-          <p class="text-xs text-[var(--text-muted)] leading-relaxed">
-            Kinematics, Newton's Laws of Motion, Work-Energy-Power, Rotational Dynamics, Centre of Mass, Gravitation, and Harmonic Waves.
-          </p>
-          <div class="pt-2 border-t border-[var(--border-color)] flex items-center justify-between text-[11px] font-mono text-[var(--text-light)]">
-            <span>IIT-JEE Core</span>
-            <span>Rigid Dynamics</span>
-          </div>
-        </div>
+      <!-- Dynamic Categories -->
+      <div id="categoryFilterContainer" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
 
-        <!-- Chemistry -->
-        <div class="editorial-card rounded-lg p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="font-mono text-xs text-[var(--accent)] font-semibold">CHEMISTRY 11</span>
-            <i data-lucide="flask-conical" class="w-4 h-4 text-[var(--accent)]"></i>
-          </div>
-          <h4 class="font-serif-headline text-xl text-[var(--text-main)]">Structure &amp; Thermodynamics</h4>
-          <p class="text-xs text-[var(--text-muted)] leading-relaxed">
-            Quantum Atomic Model, Chemical Bonding &amp; Molecular Orbital Theory, Thermodynamics, Chemical &amp; Ionic Equilibrium.
-          </p>
-          <div class="pt-2 border-t border-[var(--border-color)] flex items-center justify-between text-[11px] font-mono text-[var(--text-light)]">
-            <span>Physical &bull; Inorganic</span>
-            <span>Molecular Orbitals</span>
-          </div>
-        </div>
+      <!-- Dynamic Projects Grid -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
 
-        <!-- Mathematics -->
-        <div class="editorial-card rounded-lg p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="font-mono text-xs text-[var(--accent)] font-semibold">MATHEMATICS 11</span>
-            <i data-lucide="binary" class="w-4 h-4 text-[var(--accent)]"></i>
-          </div>
-          <h4 class="font-serif-headline text-xl text-[var(--text-main)]">Coordinate Geometry &amp; Calculus</h4>
-          <p class="text-xs text-[var(--text-muted)] leading-relaxed">
-            Straight Lines, Conic Sections (Parabola, Ellipse, Hyperbola), Complex Numbers, Trigonometric Functions, and Differential Limits.
-          </p>
-          <div class="pt-2 border-t border-[var(--border-color)] flex items-center justify-between text-[11px] font-mono text-[var(--text-light)]">
-            <span>Analytical Geometry</span>
-            <span>Calculus Rigor</span>
-          </div>
+      <!-- Empty / Cleared State -->
+      <div id="emptyProjectsState" class="tactile-card rounded-2xl p-10 sm:p-12 text-center space-y-3">
+        <div class="w-11 h-11 rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)] flex items-center justify-center mx-auto text-[var(--accent)]">
+          <i data-lucide="layers" class="w-5 h-5"></i>
         </div>
+        <div class="space-y-1">
+          <h3 id="emptyProjectsTitle" class="font-display text-lg font-medium text-[var(--text)]">Projects catalog cleared</h3>
+          <p id="emptyProjectsDesc" class="text-xs text-[var(--text-muted)] max-w-md mx-auto leading-relaxed">
+            All previous utilities and sample entries have been removed. Ready for your new projects in <span class="font-mono text-[var(--text)]">projects.json</span>.
+          </p>
+        </div>
+        <button type="button" id="resetProjectFilterBtn" class="hidden tactile-press mt-2 px-3.5 py-1.5 rounded-lg border border-[var(--border)] text-xs font-mono text-[var(--accent)] hover:border-[var(--accent)]">
+          Reset filters
+        </button>
       </div>
     </section>
 
-    <!-- ==================== PROJECTS CATALOG WITH INTERACTIVE SCHEMATICS ==================== -->
-    <section id="projects" class="space-y-6 pt-4 editorial-border-top">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <span class="font-mono text-[11px] text-[var(--accent)] uppercase tracking-wider block">Index &amp; Blueprints</span>
-          <h2 class="font-serif-headline text-3xl sm:text-4xl text-[var(--text-main)] mt-1">Projects &amp; Utilities</h2>
-          <p class="text-xs text-[var(--text-muted)] mt-1">
-            Functional tools built to solve actual problems. Toggle each project between interactive technical schematic and visual cover.
-          </p>
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact" class="scroll-reveal space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--border)] pb-5">
+        <div class="space-y-1.5">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)] block">03 &bull; Connect</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text)]">Get in Touch</h2>
         </div>
-
-        <!-- Search Bar -->
-        <div class="relative w-full sm:w-64">
-          <i data-lucide="search" class="w-3.5 h-3.5 text-[var(--text-light)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input type="text" id="projectSearchInput" placeholder="Filter by keyword..." class="w-full pl-8 pr-3 py-1.5 rounded-md border border-[var(--border-color)] bg-[var(--surface-color)] text-xs text-[var(--text-main)] placeholder-[var(--text-light)] focus:outline-none focus:border-[var(--text-main)] transition-colors shadow-sm" />
-        </div>
+        <span class="font-mono text-xs text-[var(--text-subtle)]">Direct Correspondence</span>
       </div>
 
-      <!-- DYNAMIC CATEGORY FILTER TABS -->
-      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none" id="categoryFilterContainer"></div>
-
-      <!-- PROJECTS CATALOG GRID -->
-      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
-
-      <!-- Empty State -->
-      <div id="emptyProjectsState" class="hidden p-10 editorial-border rounded-lg text-center space-y-2 bg-[var(--surface-color)]">
-        <p class="font-serif-headline text-xl text-[var(--text-main)]">No matching projects found</p>
-        <p class="text-xs text-[var(--text-muted)]">Try selecting another category or clearing your search term.</p>
-        <button type="button" id="resetProjectFilterBtn" class="mt-2 text-xs font-mono text-[var(--accent)] hover:underline">Reset filters</button>
-      </div>
-    </section>
-
-    <!-- ==================== HOW I WORK / THE BUILDER METHOD ==================== -->
-    <section id="method" class="space-y-6 pt-4 editorial-border-top">
-      <div class="max-w-2xl space-y-3">
-        <span class="font-mono text-[11px] text-[var(--accent)] uppercase tracking-wider block">Engineering Philosophy</span>
-        <h2 class="font-serif-headline text-3xl sm:text-4xl text-[var(--text-main)]">How I Build As a High School Student</h2>
-        <p class="text-xs text-[var(--text-muted)] leading-relaxed">
-          Clear problem articulation, rigorous logic, and applied modern AI tools. Here is the exact architectural pipeline behind every project.
-        </p>
-      </div>
-
-      <!-- Interactive SVG Builder Pipeline Diagram -->
-      <div class="editorial-card rounded-lg p-6 bg-[var(--surface-color)] overflow-x-auto crosshair-corner shadow-sm">
-        <div class="min-w-[650px] space-y-5">
-          <div class="flex items-center justify-between text-xs font-mono text-[var(--text-muted)] border-b border-[var(--border-color)] pb-3">
-            <span>PIPELINE: SCHEMATIC SPECIFICATION</span>
-            <span class="text-[var(--accent)]">PHASE 01 &rarr; 04</span>
-          </div>
-
-          <div class="grid grid-cols-4 gap-4 text-xs">
-            
-            <!-- Step 1 -->
-            <div class="p-3.5 rounded border border-[var(--border-color)] bg-[var(--surface-muted)] space-y-2">
-              <div class="flex items-center justify-between text-[10px] font-mono text-[var(--text-light)]">
-                <span>STAGE 01</span>
-                <i data-lucide="help-circle" class="w-3.5 h-3.5 text-[var(--accent)]"></i>
-              </div>
-              <h4 class="font-semibold text-[var(--text-main)]">Problem Articulation</h4>
-              <p class="text-[11px] text-[var(--text-muted)] leading-relaxed">
-                Identify a genuine friction point (e.g. missed UPI payments or CBT exam timers) and reduce it to analytical components.
-              </p>
-            </div>
-
-            <!-- Step 2 -->
-            <div class="p-3.5 rounded border border-[var(--border-color)] bg-[var(--surface-muted)] space-y-2">
-              <div class="flex items-center justify-between text-[10px] font-mono text-[var(--text-light)]">
-                <span>STAGE 02</span>
-                <i data-lucide="cpu" class="w-3.5 h-3.5 text-[var(--accent)]"></i>
-              </div>
-              <h4 class="font-semibold text-[var(--text-main)]">AI-Pair Architecture</h4>
-              <p class="text-[11px] text-[var(--text-muted)] leading-relaxed">
-                Formulate data schemas, state machines, and system APIs collaboratively using advanced AI models as rapid sparring partners.
-              </p>
-            </div>
-
-            <!-- Step 3 -->
-            <div class="p-3.5 rounded border border-[var(--border-color)] bg-[var(--surface-muted)] space-y-2">
-              <div class="flex items-center justify-between text-[10px] font-mono text-[var(--text-light)]">
-                <span>STAGE 03</span>
-                <i data-lucide="terminal" class="w-3.5 h-3.5 text-[var(--accent)]"></i>
-              </div>
-              <h4 class="font-semibold text-[var(--text-main)]">Empirical Prototyping</h4>
-              <p class="text-[11px] text-[var(--text-muted)] leading-relaxed">
-                Compile on Linux, test Android APKs on real hardware, and audit edge cases until performance and reliability are achieved.
-              </p>
-            </div>
-
-            <!-- Step 4 -->
-            <div class="p-3.5 rounded border border-[var(--border-color)] bg-[var(--surface-muted)] space-y-2">
-              <div class="flex items-center justify-between text-[10px] font-mono text-[var(--text-light)]">
-                <span>STAGE 04</span>
-                <i data-lucide="git-merge" class="w-3.5 h-3.5 text-[var(--accent)]"></i>
-              </div>
-              <h4 class="font-semibold text-[var(--text-main)]">Open Release</h4>
-              <p class="text-[11px] text-[var(--text-muted)] leading-relaxed">
-                Commit clean code to GitHub, configure continuous deployments, and document findings clearly for other student builders.
-              </p>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== CORRESPONDENCE / CONTACT ==================== -->
-    <section id="contact" class="space-y-6 pt-4 editorial-border-top">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-        
-        <!-- Left: Correspondence Memo -->
-        <div class="md:col-span-5 space-y-5">
-          <div>
-            <span class="font-mono text-[11px] text-[var(--accent)] uppercase tracking-wider block">Correspondence</span>
-            <h2 class="font-serif-headline text-3xl sm:text-4xl text-[var(--text-main)] mt-1">Get in Touch</h2>
-          </div>
-
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+        <!-- Left Info -->
+        <div class="md:col-span-5 space-y-4">
           <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-            Feel free to reach out with questions regarding projects, high school studies, or collaboration. Messages sent here are delivered directly to my private admin panel and cloud database.
+            Have a question, idea, or collaboration in mind? Send a direct note or connect on GitHub.
           </p>
 
-          <div class="space-y-3 pt-2 text-xs">
-            <div class="editorial-border rounded-md p-3.5 bg-[var(--surface-color)] flex items-center justify-between shadow-sm">
+          <div class="space-y-3">
+            <a id="contactEmailCard" href="#" class="hidden tactile-card tactile-press rounded-2xl p-4 flex items-center justify-between group">
               <div>
-                <span class="font-mono text-[10px] text-[var(--text-light)] block uppercase">Direct Email</span>
-                <a href="mailto:diveshsah2@gmail.com" class="font-medium text-[var(--text-main)] hover:underline" id="contactEmail">diveshsah2@gmail.com</a>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-[var(--text-subtle)] block">Email</span>
+                <span id="contactEmail" class="text-xs font-medium text-[var(--text)] mt-0.5 block"></span>
               </div>
-              <i data-lucide="arrow-up-right" class="w-4 h-4 text-[var(--text-light)]"></i>
-            </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-[var(--text-subtle)] group-hover:text-[var(--accent)] transition-colors"></i>
+            </a>
 
-            <div class="editorial-border rounded-md p-3.5 bg-[var(--surface-color)] flex items-center justify-between shadow-sm">
+            <a id="contactGithubCard" href="https://github.com/missionjee" target="_blank" rel="noopener noreferrer" class="tactile-card tactile-press rounded-2xl p-4 flex items-center justify-between group">
               <div>
-                <span class="font-mono text-[10px] text-[var(--text-light)] block uppercase">GitHub Repositories</span>
-                <a href="https://github.com/missionjee" target="_blank" rel="noopener noreferrer" class="font-medium text-[var(--text-main)] font-mono hover:underline">github.com/missionjee</a>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-[var(--text-subtle)] block">GitHub</span>
+                <span id="contactGithubLabel" class="text-xs font-mono font-medium text-[var(--text)] mt-0.5 block">github.com/missionjee</span>
               </div>
-              <i data-lucide="external-link" class="w-4 h-4 text-[var(--text-light)]"></i>
-            </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-[var(--text-subtle)] group-hover:text-[var(--accent)] transition-colors"></i>
+            </a>
           </div>
         </div>
 
-        <!-- Right: Dispatch Form -->
-        <div class="md:col-span-7 editorial-border rounded-lg p-6 sm:p-8 bg-[var(--surface-color)] space-y-4 shadow-sm crosshair-corner">
-          <div class="flex items-center justify-between pb-3 border-b border-[var(--border-color)]">
-            <span class="font-mono text-xs text-[var(--text-main)] font-semibold">WRITE A MESSAGE</span>
-            <span class="text-[10px] font-mono text-[var(--text-light)]">DIRECT DISPATCH</span>
-          </div>
-
+        <!-- Right Form -->
+        <div class="md:col-span-7 tactile-card rounded-2xl p-6 sm:p-7">
           <form id="contactForm" class="space-y-4 text-xs">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="space-y-1">
-                <label class="block font-medium text-[var(--text-main)]">Your Name *</label>
-                <input type="text" id="senderName" required placeholder="Name" class="w-full px-3 py-2 rounded border border-[var(--border-color)] bg-[var(--bg-color)] text-[var(--text-main)] focus:outline-none focus:border-[var(--text-main)] transition-colors" />
+              <div class="space-y-1.5">
+                <label for="senderName" class="block font-medium text-[var(--text)]">Name</label>
+                <input type="text" id="senderName" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text)] placeholder-[var(--text-subtle)] focus:outline-none focus:border-[var(--accent)] transition-colors" />
               </div>
-              <div class="space-y-1">
-                <label class="block font-medium text-[var(--text-main)]">Your Email *</label>
-                <input type="email" id="senderEmail" required placeholder="email@domain.com" class="w-full px-3 py-2 rounded border border-[var(--border-color)] bg-[var(--bg-color)] text-[var(--text-main)] focus:outline-none focus:border-[var(--text-main)] transition-colors" />
+              <div class="space-y-1.5">
+                <label for="senderEmail" class="block font-medium text-[var(--text)]">Email</label>
+                <input type="email" id="senderEmail" required placeholder="you@domain.com" class="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text)] placeholder-[var(--text-subtle)] focus:outline-none focus:border-[var(--accent)] transition-colors" />
               </div>
             </div>
 
-            <div class="space-y-1">
-              <label class="block font-medium text-[var(--text-main)]">Subject</label>
-              <input type="text" id="senderSubject" placeholder="Regarding..." class="w-full px-3 py-2 rounded border border-[var(--border-color)] bg-[var(--bg-color)] text-[var(--text-main)] focus:outline-none focus:border-[var(--text-main)] transition-colors" />
+            <div class="space-y-1.5">
+              <label for="senderSubject" class="block font-medium text-[var(--text)]">Subject</label>
+              <input type="text" id="senderSubject" placeholder="Topic..." class="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text)] placeholder-[var(--text-subtle)] focus:outline-none focus:border-[var(--accent)] transition-colors" />
             </div>
 
-            <div class="space-y-1">
-              <label class="block font-medium text-[var(--text-main)]">Message *</label>
-              <textarea id="senderMessage" rows="4" required placeholder="Write your note..." class="w-full px-3 py-2 rounded border border-[var(--border-color)] bg-[var(--bg-color)] text-[var(--text-main)] focus:outline-none focus:border-[var(--text-main)] transition-colors resize-none"></textarea>
+            <div class="space-y-1.5">
+              <label for="senderMessage" class="block font-medium text-[var(--text)]">Message</label>
+              <textarea id="senderMessage" rows="4" required placeholder="Write your message..." class="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text)] placeholder-[var(--text-subtle)] focus:outline-none focus:border-[var(--accent)] transition-colors resize-none"></textarea>
             </div>
 
-            <div id="contactStatus" class="hidden p-3 rounded text-xs font-mono"></div>
+            <div id="contactStatus" class="hidden p-3 rounded-xl text-xs font-mono border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text)]"></div>
 
-            <button type="submit" id="contactSubmitBtn" class="btn-editorial px-5 py-2.5 rounded font-medium text-xs flex items-center gap-2 shadow-sm">
-              <span>Send Note</span>
+            <button type="submit" id="contactSubmitBtn" class="magnetic-btn tactile-press ripple-effect px-5 py-2.5 rounded-xl bg-[var(--text)] text-[var(--bg)] font-medium text-xs inline-flex items-center gap-2 hover:opacity-90">
+              <span>Send Message</span>
               <i data-lucide="send" class="w-3.5 h-3.5"></i>
             </button>
           </form>
         </div>
-
       </div>
     </section>
 
   </main>
 
   <!-- ==================== PROJECT DETAILS MODAL ==================== -->
-  <div id="projectModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-    <div class="editorial-card w-full max-w-xl rounded-lg overflow-hidden max-h-[90vh] flex flex-col bg-[var(--surface-color)] shadow-2xl">
-      <div class="relative h-52 sm:h-60 bg-[var(--surface-muted)] shrink-0 overflow-hidden">
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-md">
+    <div id="projectModalPanel" class="tactile-card w-full max-w-xl rounded-2xl overflow-hidden max-h-[90vh] flex flex-col bg-[var(--surface-solid)] shadow-2xl">
+      <div id="modalImageWrap" class="relative h-52 sm:h-60 bg-[var(--surface-muted)] shrink-0 overflow-hidden hidden">
         <img id="modalProjectImage" src="" alt="" class="w-full h-full object-cover" />
-        <button type="button" id="closeModalBtn" class="absolute top-3 right-3 p-1.5 rounded-full bg-black/60 hover:bg-black text-white transition-all">
+        <button type="button" id="closeModalBtn" class="tactile-press absolute top-3 right-3 p-2 rounded-full bg-black/60 hover:bg-black text-white transition-all" aria-label="Close modal">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
       <div class="p-6 space-y-4 overflow-y-auto flex-1">
-        <div>
-          <span id="modalProjectCategory" class="text-[10px] font-mono tracking-wider uppercase text-[var(--accent)] font-semibold">Category</span>
-          <h3 id="modalProjectTitle" class="font-serif-headline text-3xl text-[var(--text-main)] mt-1">Project Title</h3>
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <span id="modalProjectCategory" class="text-[10px] font-mono tracking-wider uppercase text-[var(--accent)] font-medium"></span>
+            <h3 id="modalProjectTitle" class="font-display text-2xl font-semibold text-[var(--text)] mt-1"></h3>
+          </div>
+          <button type="button" id="closeModalFallbackBtn" class="tactile-press p-1.5 rounded-lg border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]" aria-label="Close modal">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
         </div>
 
         <p id="modalProjectDescription" class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed"></p>
 
-        <div class="space-y-1.5 pt-2">
-          <span class="text-[10px] font-mono uppercase text-[var(--text-light)]">Stack &amp; Tags</span>
+        <div id="modalTagsWrap" class="space-y-1.5 pt-1">
+          <span class="text-[10px] font-mono uppercase text-[var(--text-subtle)]">Tags</span>
           <div id="modalProjectTags" class="flex flex-wrap gap-1.5"></div>
         </div>
 
-        <div class="pt-4 border-t border-[var(--border-color)] flex items-center justify-between">
-          <span id="modalProjectDate" class="text-xs font-mono text-[var(--text-light)]"></span>
-          <a id="modalProjectLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-editorial px-4 py-2 rounded text-xs font-medium flex items-center gap-1.5 shadow-sm">
-            <span>Open Source / Live</span>
+        <div class="pt-4 border-t border-[var(--border)] flex items-center justify-between">
+          <span id="modalProjectDate" class="text-xs font-mono text-[var(--text-subtle)]"></span>
+          <a id="modalProjectLink" href="#" target="_blank" rel="noopener noreferrer" class="tactile-press ripple-effect px-4 py-2 rounded-xl bg-[var(--text)] text-[var(--bg)] text-xs font-medium inline-flex items-center gap-1.5">
+            <span>Open Link</span>
             <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
           </a>
         </div>
@@ -781,155 +528,206 @@
   </div>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="editorial-border-top py-8 mt-16 bg-[var(--surface-muted)] text-xs text-[var(--text-muted)]">
+  <footer class="relative z-10 border-t border-[var(--border)] py-7 bg-[var(--surface)] backdrop-blur-md text-xs text-[var(--text-muted)]">
     <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-2">
-        <span class="font-serif-headline text-lg text-[var(--text-main)]">Divesh Kumar</span>
+      <div class="flex items-center gap-2 font-mono text-[11px]">
+        <span id="footerName" class="font-display text-sm font-medium text-[var(--text)]">Divesh Kumar</span>
         <span>&bull;</span>
-        <span class="font-mono text-[11px]">&copy; <span id="currentYear"></span> &bull; Class 11th PCM &bull; India</span>
+        <span>&copy; <span id="currentYear"></span></span>
       </div>
 
       <div class="flex items-center gap-5 font-mono text-[11px]">
-        <a href="#physics-lab" class="hover:text-[var(--text-main)] transition-colors flex items-center gap-1">
-          <i data-lucide="atom" class="w-3 h-3 text-[var(--accent)]"></i>
-          <span>Physics Lab</span>
-        </a>
-        <a href="#top" class="hover:text-[var(--text-main)] transition-colors flex items-center gap-1">
-          <span>Back to Top</span>
-          <i data-lucide="arrow-up" class="w-3 h-3"></i>
+        <a href="#milestones" class="hover:text-[var(--text)] transition-colors">Journey</a>
+        <a href="#projects" class="hover:text-[var(--text)] transition-colors">Projects</a>
+        <a href="#overview" class="magnetic-btn tactile-press inline-flex items-center gap-1 text-[var(--text)] hover:text-[var(--accent)] transition-colors">
+          <span>Top</span>
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
         </a>
       </div>
     </div>
   </footer>
 
-  <!-- ==================== SCRIPTS: DYNAMIC ENGINE & GRAPHICS ==================== -->
+  <!-- ==================== SCRIPTS: DATA, MOTION GRAPHICS & TACTILE ENGINE ==================== -->
   <script>
-    const SUPABASE_URL = "https://ukoxijpkxmdckamcmczz.supabase.co";
-    let supabaseClient = null;
+    const CLEAN_VERSION = '2.0-clean';
     let projectsData = [];
     let profileData = {};
     let activeCategory = 'All';
     let searchQuery = '';
 
-    const DEFAULT_PROJECTS = [
-      {
-        id: "proj-1",
-        title: "PayBell Soundbox Utility",
-        category: "Android Apps",
-        description: "Smart Android background listener that transforms any smartphone into an instant voice-alert soundbox for real-time UPI and banking transaction announcements.",
-        image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=80",
-        link: "https://github.com/missionjee",
-        tags: ["Android", "Kotlin", "Accessibility API", "TTS"],
-        featured: true,
-        date: "2026"
-      },
-      {
-        id: "proj-2",
-        title: "Enigma KeyGen & Security Console",
-        category: "Web Security",
-        description: "High-throughput cryptographic license key generator and web security console featuring custom entropy algorithms, tier validation, and batch CSV export.",
-        image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80",
-        link: "https://github.com/missionjee",
-        tags: ["JavaScript", "Cryptography", "Security", "Analytics"],
-        featured: true,
-        date: "2026"
-      },
-      {
-        id: "proj-3",
-        title: "MissionJEE CBT Assessment Engine",
-        category: "Web Apps",
-        description: "Interactive, high-fidelity Computer-Based Test simulator calibrated to national engineering entrance exam specifications with time-trap analytics and live scoring.",
-        image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=80",
-        link: "https://github.com/missionjee/Divesh-",
-        tags: ["HTML5", "Tailwind CSS", "JavaScript", "EdTech"],
-        featured: true,
-        date: "2026"
-      },
-      {
-        id: "proj-4",
-        title: "InkNote Productivity Suite",
-        category: "Productivity",
-        description: "Distraction-free markdown note-taking environment with instantaneous search, local-first storage, syntax highlighting, and clean export formatting.",
-        image: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80",
-        link: "https://github.com/missionjee",
-        tags: ["Local-First", "Markdown", "JavaScript", "UI/UX"],
-        featured: false,
-        date: "2025"
-      }
-    ];
-
-    async function loadData() {
-      // 1. Try local storage
+    // Clear stale localStorage entries from previous portfolio versions
+    (function purgeStaleCache() {
       try {
-        const storedP = localStorage.getItem('divesh_projects');
-        const storedProf = localStorage.getItem('divesh_profile');
-        if (storedP) projectsData = JSON.parse(storedP);
-        if (storedProf) profileData = JSON.parse(storedProf);
-      } catch (e) {}
-
-      // 2. Fetch projects.json
-      if (!projectsData.length) {
-        try {
-          const res = await fetch('projects.json');
-          if (res.ok) projectsData = await res.json();
-        } catch (e) {}
-      }
-
-      // 3. Fetch profile.json
-      if (!profileData || !profileData.name) {
-        try {
-          const res = await fetch('profile.json');
-          if (res.ok) profileData = await res.json();
-        } catch (e) {}
-      }
-
-      if (!projectsData || !projectsData.length) projectsData = [...DEFAULT_PROJECTS];
-      if (!profileData || !profileData.name) {
-        profileData = {
-          name: "Divesh Kumar",
-          handle: "missionjee",
-          tagline: "Student, builder, and problem solver in Class 11th (PCM)",
-          bio: "I am Divesh Kumar, currently studying in Class 11th with Physics, Chemistry, and Mathematics. Alongside academic problem solving, I build practical software tools and Android utilities using modern AI models as collaborative partners.",
-          email: "diveshsah2@gmail.com",
-          github: "https://github.com/missionjee"
-        };
-      }
-
-      // Initialize Supabase if configured
-      try {
-        const sbStored = localStorage.getItem('divesh_supabase_config');
-        if (sbStored) {
-          const cfg = JSON.parse(sbStored);
-          if (cfg.anonKey && window.supabase) {
-            supabaseClient = window.supabase.createClient(SUPABASE_URL, cfg.anonKey);
-          }
+        if (localStorage.getItem('divesh_data_version') !== CLEAN_VERSION) {
+          localStorage.removeItem('divesh_projects');
+          localStorage.removeItem('divesh_profile');
+          localStorage.setItem('divesh_data_version', CLEAN_VERSION);
         }
       } catch (e) {}
+    })();
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch('projects.json', { cache: 'no-store' });
+        if (res.ok) {
+          const parsed = await res.json();
+          projectsData = Array.isArray(parsed) ? parsed : [];
+        }
+      } catch (e) {
+        projectsData = [];
+      }
+
+      try {
+        const res = await fetch('profile.json', { cache: 'no-store' });
+        if (res.ok) {
+          const parsed = await res.json();
+          profileData = parsed && typeof parsed === 'object' ? parsed : {};
+        }
+      } catch (e) {
+        profileData = {};
+      }
 
       renderProfile();
+      renderMilestones();
       renderCategoryFilters();
       renderProjects();
+      attachTactileListeners();
       if (window.lucide) lucide.createIcons();
     }
 
     function renderProfile() {
-      if (!profileData) return;
-      if (profileData.name) {
-        document.getElementById('headerName').textContent = profileData.name;
+      const name = profileData.name || 'Divesh Kumar';
+      const handle = profileData.handle ? `@${profileData.handle.replace(/^@/, '')}` : '@missionjee';
+      const github = profileData.github || 'https://github.com/missionjee';
+
+      document.getElementById('headerName').textContent = name;
+      document.getElementById('headerHandle').textContent = handle;
+      document.getElementById('heroTitle').textContent = name;
+      document.getElementById('cardName').textContent = name;
+      document.getElementById('footerName').textContent = name;
+
+      const statusText = profileData.status || `${handle} • Personal Space`;
+      document.getElementById('heroStatusText').textContent = statusText;
+
+      const taglineEl = document.getElementById('heroTagline');
+      if (profileData.tagline && profileData.tagline.trim()) {
+        taglineEl.textContent = profileData.tagline.trim();
+        taglineEl.classList.remove('hidden');
+      } else {
+        taglineEl.classList.add('hidden');
       }
-      if (profileData.bio) {
-        document.getElementById('heroBio').textContent = profileData.bio;
+
+      const bioEl = document.getElementById('heroBio');
+      if (profileData.bio && profileData.bio.trim()) {
+        bioEl.textContent = profileData.bio.trim();
+      } else {
+        bioEl.textContent = 'Minimal workspace cleared and ready — profile details, journey milestones, and selected builds will appear here soon.';
       }
-      if (profileData.email) {
-        document.getElementById('contactEmail').textContent = profileData.email;
-        document.getElementById('contactEmail').href = `mailto:${profileData.email}`;
+
+      const cardLoc = document.getElementById('cardLocation');
+      cardLoc.textContent = (profileData.location && profileData.location.trim()) ? profileData.location.trim() : handle;
+
+      const ghHeader = document.getElementById('headerGithubLink');
+      const ghCard = document.getElementById('contactGithubCard');
+      const ghLabel = document.getElementById('contactGithubLabel');
+      ghHeader.href = github;
+      ghCard.href = github;
+      ghLabel.textContent = github.replace(/^https?:\/\//, '');
+
+      const emailCard = document.getElementById('contactEmailCard');
+      const emailSpan = document.getElementById('contactEmail');
+      if (profileData.email && profileData.email.trim()) {
+        emailSpan.textContent = profileData.email.trim();
+        emailCard.href = `mailto:${profileData.email.trim()}`;
+        emailCard.classList.remove('hidden');
+      } else {
+        emailCard.classList.add('hidden');
       }
     }
 
-    // Dynamic Category Extraction: ZERO hardcoded categories!
+    function renderMilestones() {
+      const container = document.getElementById('milestonesContainer');
+      const countLabel = document.getElementById('milestoneCountLabel');
+      const milestones = Array.isArray(profileData.milestones) ? profileData.milestones : [];
+
+      countLabel.textContent = `${milestones.length} ${milestones.length === 1 ? 'Entry' : 'Entries'}`;
+      container.innerHTML = '';
+
+      if (!milestones.length) {
+        container.innerHTML = `
+          <div class="tactile-card rounded-2xl p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] flex items-center justify-center shrink-0 text-[var(--accent)]">
+                <i data-lucide="milestone" class="w-5 h-5"></i>
+              </div>
+              <div class="space-y-1">
+                <h3 class="font-display text-base font-medium text-[var(--text)]">Journey &amp; milestones cleared</h3>
+                <p class="text-xs text-[var(--text-muted)] leading-relaxed max-w-lg">
+                  Timeline entries have been cleared and are ready for your exact details in <span class="font-mono text-[var(--text)]">profile.json</span>.
+                </p>
+              </div>
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text-subtle)] shrink-0">
+              Awaiting Data
+            </span>
+          </div>
+        `;
+        return;
+      }
+
+      const timeline = document.createElement('div');
+      timeline.className = 'relative pl-6 sm:pl-8 space-y-4 before:content-[""] before:absolute before:left-[7px] before:top-3 before:bottom-3 before:w-[1px] before:bg-[var(--border-strong)]';
+
+      milestones.forEach((m, index) => {
+        const num = String(index + 1).padStart(2, '0');
+        const period = m.period || m.year || '';
+        const status = m.status || '';
+        const subtitle = m.subtitle || m.focus || '';
+        const description = m.description || '';
+        const tags = Array.isArray(m.tags) ? m.tags : [];
+
+        const item = document.createElement('div');
+        item.className = 'relative tactile-card rounded-2xl p-5 sm:p-6';
+        item.innerHTML = `
+          <span class="absolute -left-[25px] sm:-left-[33px] top-6 w-3.5 h-3.5 rounded-full border-2 border-[var(--accent)] bg-[var(--bg)]"></span>
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="font-mono text-[11px] text-[var(--accent)]">${num}</span>
+                <h3 class="font-display text-lg font-medium text-[var(--text)]">${escapeHtml(m.title || 'Milestone')}</h3>
+                ${status ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-[var(--accent-soft)] text-[var(--accent)]">${escapeHtml(status)}</span>` : ''}
+              </div>
+              ${subtitle ? `<p class="text-xs font-medium text-[var(--text-muted)]">${escapeHtml(subtitle)}</p>` : ''}
+            </div>
+            ${period ? `<span class="font-mono text-[11px] text-[var(--text-subtle)] shrink-0">${escapeHtml(period)}</span>` : ''}
+          </div>
+          ${description ? `<p class="text-xs text-[var(--text-muted)] leading-relaxed mt-3">${escapeHtml(description)}</p>` : ''}
+          ${tags.length ? `<div class="flex flex-wrap gap-1.5 mt-3">${tags.map(t => `<span class="px-2 py-0.5 rounded-md text-[10px] font-mono border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text-muted)]">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+        `;
+        timeline.appendChild(item);
+      });
+
+      container.appendChild(timeline);
+    }
+
     function renderCategoryFilters() {
       const container = document.getElementById('categoryFilterContainer');
       container.innerHTML = '';
+      if (!projectsData.length) {
+        container.classList.add('hidden');
+        return;
+      }
+      container.classList.remove('hidden');
 
       const categoriesSet = new Set();
       projectsData.forEach(p => {
@@ -940,16 +738,17 @@
       categories.forEach(cat => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `px-3 py-1 rounded text-xs font-mono transition-colors ${
+        btn.className = `tactile-press px-3.5 py-1.5 rounded-xl text-xs font-mono transition-all ${
           activeCategory === cat
-            ? 'bg-[var(--text-main)] text-[var(--bg-color)] font-medium shadow-sm'
-            : 'border border-[var(--border-color)] bg-[var(--surface-color)] text-[var(--text-muted)] hover:text-[var(--text-main)]'
+            ? 'bg-[var(--text)] text-[var(--bg)] font-medium shadow-sm'
+            : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--border-strong)]'
         }`;
         btn.textContent = cat;
         btn.addEventListener('click', () => {
           activeCategory = cat;
           renderCategoryFilters();
           renderProjects();
+          attachTactileListeners();
         });
         container.appendChild(btn);
       });
@@ -958,10 +757,26 @@
     function renderProjects() {
       const grid = document.getElementById('projectsGrid');
       const emptyState = document.getElementById('emptyProjectsState');
-      grid.innerHTML = '';
+      const emptyTitle = document.getElementById('emptyProjectsTitle');
+      const emptyDesc = document.getElementById('emptyProjectsDesc');
+      const resetBtn = document.getElementById('resetProjectFilterBtn');
+      const controlsWrap = document.getElementById('projectControlsWrap');
 
+      grid.innerHTML = '';
       const count = projectsData.length;
       document.getElementById('navCountBadge').textContent = count;
+      document.getElementById('mobileNavCountBadge').textContent = count;
+
+      if (!count) {
+        controlsWrap.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        resetBtn.classList.add('hidden');
+        emptyTitle.textContent = 'Projects catalog cleared';
+        emptyDesc.innerHTML = 'All previous utilities and sample entries have been removed. Ready for your new projects in <span class="font-mono text-[var(--text)]">projects.json</span>.';
+        return;
+      }
+
+      controlsWrap.classList.remove('hidden');
 
       const filtered = projectsData.filter(item => {
         const matchesCategory = activeCategory === 'All' || item.category === activeCategory;
@@ -969,738 +784,483 @@
         const matchesSearch = !q ||
           (item.title && item.title.toLowerCase().includes(q)) ||
           (item.description && item.description.toLowerCase().includes(q)) ||
-          (item.tags && item.tags.some(t => t.toLowerCase().includes(q))) ||
+          (Array.isArray(item.tags) && item.tags.some(t => t.toLowerCase().includes(q))) ||
           (item.category && item.category.toLowerCase().includes(q));
         return matchesCategory && matchesSearch;
       });
 
-      if (filtered.length === 0) {
+      if (!filtered.length) {
         emptyState.classList.remove('hidden');
+        resetBtn.classList.remove('hidden');
+        emptyTitle.textContent = 'No matching projects';
+        emptyDesc.textContent = 'Try selecting another category or clearing your search query.';
       } else {
         emptyState.classList.add('hidden');
         filtered.forEach((project, idx) => {
-          const card = createProjectCard(project, idx + 1);
-          grid.appendChild(card);
+          grid.appendChild(createProjectCard(project, idx + 1));
         });
       }
 
       if (window.lucide) lucide.createIcons();
     }
 
-    // High Craft Project Card with Interactive Graphic Workbench
     function createProjectCard(p, number) {
-      const card = document.createElement('div');
-      card.className = 'editorial-card rounded-lg overflow-hidden flex flex-col justify-between group shadow-sm border border-[var(--border-color)]';
-
+      const card = document.createElement('article');
+      card.className = 'tactile-card tilt-surface rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5';
       const numFormatted = String(number).padStart(2, '0');
-      const imageSrc = p.image || 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80';
-
-      // Custom Interactive Graphic Blueprint for Each Build
-      let schematicHtml = '';
-      if (p.id === 'proj-1') {
-        // PayBell Soundbox: Interactive Audio Visualizer & Chime trigger
-        schematicHtml = `
-          <div class="h-52 bg-[var(--surface-muted)] p-4 flex flex-col justify-between border-b border-[var(--border-color)] font-mono text-xs">
-            <div class="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
-              <span class="flex items-center gap-1.5 text-[var(--accent)] font-semibold">
-                <i data-lucide="radio" class="w-3.5 h-3.5"></i>
-                <span>PAYBELL HUD &bull; ANDROID SERVICE</span>
-              </span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded border border-[var(--border-color)] bg-[var(--surface-color)]">TTS 44.1kHz</span>
-            </div>
-
-            <!-- Oscilloscope soundwave visualization -->
-            <div class="h-16 flex items-center justify-center gap-1 my-1 px-4 bg-[var(--surface-color)] rounded border border-[var(--border-color)]">
-              <span class="w-1.5 bg-[var(--accent)] rounded-full h-4 transition-all duration-300 soundwave-bar"></span>
-              <span class="w-1.5 bg-[var(--accent)] rounded-full h-8 transition-all duration-300 soundwave-bar"></span>
-              <span class="w-1.5 bg-[var(--accent)] rounded-full h-12 transition-all duration-300 soundwave-bar"></span>
-              <span class="w-1.5 bg-[var(--accent)] rounded-full h-6 transition-all duration-300 soundwave-bar"></span>
-              <span class="w-1.5 bg-[var(--accent)] rounded-full h-14 transition-all duration-300 soundwave-bar"></span>
-              <span class="w-1.5 bg-[var(--accent)] rounded-full h-9 transition-all duration-300 soundwave-bar"></span>
-              <span class="w-1.5 bg-[var(--accent)] rounded-full h-4 transition-all duration-300 soundwave-bar"></span>
-              <span class="w-1.5 bg-[var(--accent)] rounded-full h-11 transition-all duration-300 soundwave-bar"></span>
-            </div>
-
-            <!-- Interactive Trigger -->
-            <div class="flex items-center justify-between gap-2 pt-1">
-              <span class="text-[10px] text-[var(--text-muted)] truncate soundbox-status">Tap to trigger synthesized UPI chime:</span>
-              <button type="button" class="btn-test-chime px-2.5 py-1 rounded bg-[var(--text-main)] text-[var(--bg-color)] text-[10px] font-semibold flex items-center gap-1 hover:opacity-90">
-                <i data-lucide="volume-2" class="w-3 h-3"></i>
-                <span>Play Chime</span>
-              </button>
-            </div>
-          </div>
-        `;
-      } else if (p.id === 'proj-2') {
-        // Enigma KeyGen: Live Cryptographic Entropy Rotor
-        schematicHtml = `
-          <div class="h-52 bg-[var(--surface-muted)] p-4 flex flex-col justify-between border-b border-[var(--border-color)] font-mono text-xs">
-            <div class="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
-              <span class="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">
-                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-                <span>ENIGMA CRYPTO ENGINE</span>
-              </span>
-              <span class="text-[10px] text-[var(--text-light)]">SHA-256 / 256-bit</span>
-            </div>
-
-            <div class="bg-[var(--surface-color)] p-2.5 rounded border border-[var(--border-color)] space-y-1 text-[11px]">
-              <div class="flex justify-between text-[10px] text-[var(--text-light)]">
-                <span>GENERATED TOKEN:</span>
-                <span class="text-emerald-600 dark:text-emerald-400 font-semibold">VALIDATED</span>
-              </div>
-              <div class="font-mono text-xs text-[var(--text-main)] tracking-wider keygen-display font-semibold">
-                ENIG-94F2-87C1-B603
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between gap-2 pt-1">
-              <span class="text-[10px] text-[var(--text-muted)]">Entropy: 7.98 bits/byte</span>
-              <button type="button" class="btn-gen-key px-2.5 py-1 rounded border border-[var(--border-color)] bg-[var(--surface-color)] text-[var(--text-main)] text-[10px] font-semibold flex items-center gap-1 hover:border-[var(--text-main)]">
-                <i data-lucide="refresh-cw" class="w-3 h-3"></i>
-                <span>Cycle Key</span>
-              </button>
-            </div>
-          </div>
-        `;
-      } else if (p.id === 'proj-3') {
-        // MissionJEE CBT Engine: Live 10-Question Matrix & Scoring Rule
-        schematicHtml = `
-          <div class="h-52 bg-[var(--surface-muted)] p-4 flex flex-col justify-between border-b border-[var(--border-color)] font-mono text-xs">
-            <div class="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
-              <span class="flex items-center gap-1.5 text-blue-600 dark:text-blue-400 font-semibold">
-                <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
-                <span>JEE CBT PALETTE &bull; EXAM HUD</span>
-              </span>
-              <span class="text-[10px] text-[var(--accent)] font-semibold">+4 / -1</span>
-            </div>
-
-            <!-- Mini 10-Question Interactive Matrix -->
-            <div class="grid grid-cols-5 gap-1.5 my-1">
-              <button type="button" class="cbt-q-btn p-1 text-[10px] rounded text-center font-bold bg-emerald-600 text-white">01</button>
-              <button type="button" class="cbt-q-btn p-1 text-[10px] rounded text-center font-bold bg-emerald-600 text-white">02</button>
-              <button type="button" class="cbt-q-btn p-1 text-[10px] rounded text-center font-bold bg-purple-600 text-white">03</button>
-              <button type="button" class="cbt-q-btn p-1 text-[10px] rounded text-center font-bold bg-emerald-600 text-white">04</button>
-              <button type="button" class="cbt-q-btn p-1 text-[10px] rounded text-center font-bold border border-[var(--border-color)] bg-[var(--surface-color)] text-[var(--text-muted)]">05</button>
-              <button type="button" class="cbt-q-btn p-1 text-[10px] rounded text-center font-bold bg-emerald-600 text-white">06</button>
-              <button type="button" class="cbt-q-btn p-1 text-[10px] rounded text-center font-bold bg-purple-600 text-white">07</button>
-              <button type="button" class="cbt-q-btn p-1 text-[10px] rounded text-center font-bold bg-emerald-600 text-white">08</button>
-              <button type="button" class="cbt-q-btn p-1 text-[10px] rounded text-center font-bold border border-[var(--border-color)] bg-[var(--surface-color)] text-[var(--text-muted)]">09</button>
-              <button type="button" class="cbt-q-btn p-1 text-[10px] rounded text-center font-bold border border-[var(--border-color)] bg-[var(--surface-color)] text-[var(--text-muted)]">10</button>
-            </div>
-
-            <div class="flex items-center justify-between text-[10px] text-[var(--text-muted)] pt-1">
-              <span>Click cells to toggle status</span>
-              <span class="text-emerald-600 font-semibold">Answered: 5</span>
-            </div>
-          </div>
-        `;
-      } else if (p.id === 'proj-4') {
-        // InkNote: Interactive Markdown & Lexer Sandbox
-        schematicHtml = `
-          <div class="h-52 bg-[var(--surface-muted)] p-4 flex flex-col justify-between border-b border-[var(--border-color)] font-mono text-xs">
-            <div class="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
-              <span class="flex items-center gap-1.5 text-amber-600 dark:text-amber-400 font-semibold">
-                <i data-lucide="file-code" class="w-3.5 h-3.5"></i>
-                <span>INKNOTE &bull; AST LEXER</span>
-              </span>
-              <span class="text-[10px] text-[var(--text-light)]">Local-First</span>
-            </div>
-
-            <div class="bg-[var(--surface-color)] p-2.5 rounded border border-[var(--border-color)] space-y-1">
-              <input type="text" class="inknote-test-input w-full bg-transparent border-b border-[var(--border-color)] pb-1 text-xs text-[var(--text-main)] font-mono focus:outline-none" value="# Momentum: p = mv" />
-              <div class="inknote-token-preview text-[10px] text-[var(--text-muted)] pt-0.5 flex items-center justify-between">
-                <span>Tokens: [ H1, Ident, Eq, Prod ]</span>
-                <span class="text-[var(--accent)]">Sync: 0ms</span>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between text-[10px] text-[var(--text-muted)] pt-1">
-              <span>Real-time syntax lexer</span>
-              <span class="text-[var(--text-main)] font-mono">UTF-8 Clean</span>
-            </div>
-          </div>
-        `;
-      } else {
-        // Generic bespoke schematic for custom projects
-        schematicHtml = `
-          <div class="h-52 bg-[var(--surface-muted)] p-4 flex flex-col justify-between border-b border-[var(--border-color)] font-mono text-xs">
-            <div class="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
-              <span class="font-semibold text-[var(--accent)]">${escapeHtml(p.category || 'PROJECT')}</span>
-              <span class="text-[10px]">#${numFormatted}</span>
-            </div>
-            <div class="p-3 bg-[var(--surface-color)] rounded border border-[var(--border-color)] text-center space-y-1">
-              <span class="font-mono text-xs font-semibold text-[var(--text-main)] block">${escapeHtml(p.title)}</span>
-              <span class="text-[10px] text-[var(--text-light)] block font-mono">ARCHITECTURAL SPECIFICATION</span>
-            </div>
-            <div class="text-[10px] text-[var(--text-muted)] flex justify-between">
-              <span>Stack: ${(p.tags || []).slice(0, 2).join(', ')}</span>
-              <span>${p.date || '2026'}</span>
-            </div>
-          </div>
-        `;
-      }
+      const tags = Array.isArray(p.tags) ? p.tags : [];
 
       card.innerHTML = `
-        <div>
-          <!-- Header Bar: Category & Blueprint Toggle Switch -->
-          <div class="px-4 py-2 border-b border-[var(--border-color)] bg-[var(--surface-color)] flex items-center justify-between text-xs font-mono">
-            <div class="flex items-center gap-2">
-              <span class="font-bold text-[var(--accent)]">#${numFormatted}</span>
-              <span class="text-[var(--border-color)]">/</span>
-              <span class="text-[var(--text-muted)] text-[11px] uppercase">${escapeHtml(p.category || 'General')}</span>
+        <div class="space-y-4">
+          ${p.image ? `
+            <div class="relative h-44 rounded-xl overflow-hidden bg-[var(--surface-muted)] border border-[var(--border)]">
+              <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title || 'Project')}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out hover:scale-105" />
             </div>
+          ` : ''}
 
-            <!-- Toggle View Switch (Blueprint vs Cover Art) -->
-            <div class="inline-flex items-center p-0.5 rounded border border-[var(--border-color)] bg-[var(--surface-muted)] text-[10px]">
-              <button type="button" class="view-toggle-btn active-view px-2 py-0.5 rounded font-medium bg-[var(--surface-color)] text-[var(--text-main)] shadow-sm" data-view="schematic">
-                Schematic
-              </button>
-              <button type="button" class="view-toggle-btn px-2 py-0.5 rounded font-medium text-[var(--text-muted)] hover:text-[var(--text-main)]" data-view="cover">
-                Cover
-              </button>
-            </div>
+          <div class="flex items-center justify-between text-[11px] font-mono">
+            <span class="text-[var(--accent)]">#${numFormatted} &bull; ${escapeHtml(p.category || 'Build')}</span>
+            ${p.date ? `<span class="text-[var(--text-subtle)]">${escapeHtml(p.date)}</span>` : ''}
           </div>
 
-          <!-- Graphic Viewport: Displays Schematic OR Cover Art -->
-          <div class="viewport-schematic block">
-            ${schematicHtml}
+          <div class="space-y-2">
+            <h3 class="font-display text-xl font-medium text-[var(--text)]">${escapeHtml(p.title || 'Untitled')}</h3>
+            <p class="text-xs text-[var(--text-muted)] leading-relaxed line-clamp-3">${escapeHtml(p.description || '')}</p>
           </div>
 
-          <div class="viewport-cover hidden relative h-52 bg-[var(--surface-muted)] overflow-hidden border-b border-[var(--border-color)]">
-            <img src="${escapeHtml(imageSrc)}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full object-cover filter contrast-[1.03] group-hover:scale-102 transition-transform duration-300" onerror="this.src='https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80'" />
-            <div class="absolute bottom-3 left-3">
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-black/60 backdrop-blur-sm text-white border border-white/20">
-                ${escapeHtml(p.category || 'Build')}
-              </span>
+          ${tags.length ? `
+            <div class="flex flex-wrap gap-1.5">
+              ${tags.map(t => `<span class="px-2 py-0.5 rounded-md text-[10px] font-mono border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text-muted)]">${escapeHtml(t)}</span>`).join('')}
             </div>
-          </div>
-
-          <!-- Body -->
-          <div class="p-5 space-y-2.5">
-            <h3 class="font-serif-headline text-2xl text-[var(--text-main)] group-hover:text-[var(--accent)] transition-colors">
-              ${escapeHtml(p.title)}
-            </h3>
-
-            <p class="text-xs text-[var(--text-muted)] leading-relaxed line-clamp-3">
-              ${escapeHtml(p.description)}
-            </p>
-
-            <div class="flex flex-wrap gap-1.5 pt-1">
-              ${(p.tags || []).map(t => `<span class="px-2 py-0.5 rounded text-[10px] font-mono border border-[var(--border-color)] bg-[var(--surface-muted)] text-[var(--text-muted)]">${escapeHtml(t)}</span>`).join('')}
-            </div>
-          </div>
+          ` : ''}
         </div>
 
-        <!-- Footer -->
-        <div class="p-5 pt-0 flex items-center justify-between border-t border-[var(--border-color)] mt-3 pt-3 text-xs">
-          <button type="button" class="btn-view-details text-[var(--text-muted)] hover:text-[var(--text-main)] font-medium flex items-center gap-1 transition-colors">
-            <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+        <div class="pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs">
+          <button type="button" class="btn-view-details tactile-press text-[var(--text-muted)] hover:text-[var(--text)] font-medium inline-flex items-center gap-1.5">
+            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
             <span>Details</span>
           </button>
 
-          <a href="${escapeHtml(p.link || '#')}" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] text-[var(--text-main)] hover:underline flex items-center gap-1 font-medium">
-            <span>View Code</span>
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-          </a>
+          ${p.link ? `
+            <a href="${escapeHtml(p.link)}" target="_blank" rel="noopener noreferrer" class="tactile-press font-mono text-[11px] text-[var(--text)] hover:text-[var(--accent)] inline-flex items-center gap-1">
+              <span>Open</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          ` : ''}
         </div>
       `;
-
-      // Wire View Toggle (Schematic vs Cover)
-      const toggleBtns = card.querySelectorAll('.view-toggle-btn');
-      const schematicView = card.querySelector('.viewport-schematic');
-      const coverView = card.querySelector('.viewport-cover');
-
-      toggleBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          toggleBtns.forEach(b => {
-            b.classList.remove('bg-[var(--surface-color)]', 'text-[var(--text-main)]', 'shadow-sm');
-            b.classList.add('text-[var(--text-muted)]');
-          });
-          btn.classList.add('bg-[var(--surface-color)]', 'text-[var(--text-main)]', 'shadow-sm');
-          btn.classList.remove('text-[var(--text-muted)]');
-
-          const view = btn.getAttribute('data-view');
-          if (view === 'schematic') {
-            schematicView.classList.remove('hidden');
-            coverView.classList.add('hidden');
-          } else {
-            schematicView.classList.add('hidden');
-            coverView.classList.remove('hidden');
-          }
-          if (window.lucide) lucide.createIcons();
-        });
-      });
-
-      // Wire interactive features inside schematics
-      if (p.id === 'proj-1') {
-        const chimeBtn = card.querySelector('.btn-test-chime');
-        const statusSpan = card.querySelector('.soundbox-status');
-        const bars = card.querySelectorAll('.soundwave-bar');
-        chimeBtn.addEventListener('click', () => {
-          playPayBellAlert();
-          statusSpan.textContent = 'UPI ₹500 received! Voice alert played.';
-          bars.forEach(b => {
-            b.style.height = `${Math.floor(Math.random() * 40 + 20)}px`;
-          });
-          setTimeout(() => {
-            statusSpan.textContent = 'Tap to trigger synthesized UPI chime:';
-            bars.forEach((b, i) => {
-              b.style.height = [16, 32, 48, 24, 56, 36, 16, 44][i % 8] + 'px';
-            });
-          }, 3500);
-        });
-      } else if (p.id === 'proj-2') {
-        const genBtn = card.querySelector('.btn-gen-key');
-        const keyDisplay = card.querySelector('.keygen-display');
-        genBtn.addEventListener('click', () => {
-          keyDisplay.textContent = generateEnigmaKey();
-        });
-      } else if (p.id === 'proj-3') {
-        const qBtns = card.querySelectorAll('.cbt-q-btn');
-        qBtns.forEach(q => {
-          q.addEventListener('click', () => {
-            if (q.classList.contains('bg-emerald-600')) {
-              q.className = 'cbt-q-btn p-1 text-[10px] rounded text-center font-bold bg-purple-600 text-white';
-            } else if (q.classList.contains('bg-purple-600')) {
-              q.className = 'cbt-q-btn p-1 text-[10px] rounded text-center font-bold border border-[var(--border-color)] bg-[var(--surface-color)] text-[var(--text-muted)]';
-            } else {
-              q.className = 'cbt-q-btn p-1 text-[10px] rounded text-center font-bold bg-emerald-600 text-white';
-            }
-          });
-        });
-      } else if (p.id === 'proj-4') {
-        const input = card.querySelector('.inknote-test-input');
-        const tokenPreview = card.querySelector('.inknote-token-preview');
-        input.addEventListener('input', (e) => {
-          const val = e.target.value;
-          const words = val.trim().split(/\s+/).filter(Boolean).length;
-          tokenPreview.innerHTML = `<span>Tokens: [ ${words} words &bull; ${val.length} chars ]</span><span class="text-[var(--accent)]">Sync: OK</span>`;
-        });
-      }
 
       card.querySelector('.btn-view-details').addEventListener('click', () => openProjectModal(p));
       return card;
     }
 
-    // Web Audio API Synthesizer for PayBell Soundbox Chime
-    function playPayBellAlert() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        if (ctx.state === 'suspended') ctx.resume();
-
-        // Dual harmonic chime (523.25 Hz C5 -> 659.25 Hz E5 -> 783.99 Hz G5)
-        const notes = [523.25, 659.25, 783.99];
-        notes.forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.11);
-
-          gain.gain.setValueAtTime(0, ctx.currentTime + idx * 0.11);
-          gain.gain.linearRampToValueAtTime(0.2, ctx.currentTime + idx * 0.11 + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.11 + 0.45);
-
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + idx * 0.11);
-          osc.stop(ctx.currentTime + idx * 0.11 + 0.5);
-        });
-      } catch (e) {
-        console.warn('Audio note:', e);
-      }
-    }
-
-    // Enigma KeyGen algorithm
-    function generateEnigmaKey() {
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      const block = () => Array.from({length: 4}, () => chars[Math.floor(Math.random() * chars.length)]).join('');
-      return `ENIG-${block()}-${block()}-${block()}`;
-    }
-
     function openProjectModal(p) {
       const modal = document.getElementById('projectModal');
-      document.getElementById('modalProjectTitle').textContent = p.title;
-      document.getElementById('modalProjectCategory').textContent = p.category || 'General';
-      document.getElementById('modalProjectDescription').textContent = p.description;
-      document.getElementById('modalProjectImage').src = p.image || 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80';
-      document.getElementById('modalProjectLink').href = p.link || '#';
+      const panel = document.getElementById('projectModalPanel');
+      const imgWrap = document.getElementById('modalImageWrap');
+      const img = document.getElementById('modalProjectImage');
+
+      document.getElementById('modalProjectTitle').textContent = p.title || 'Project';
+      document.getElementById('modalProjectCategory').textContent = p.category || 'Project';
+      document.getElementById('modalProjectDescription').textContent = p.description || '';
       document.getElementById('modalProjectDate').textContent = p.date ? `Year: ${p.date}` : '';
 
+      const linkEl = document.getElementById('modalProjectLink');
+      if (p.link) {
+        linkEl.href = p.link;
+        linkEl.classList.remove('hidden');
+      } else {
+        linkEl.classList.add('hidden');
+      }
+
+      if (p.image) {
+        img.src = p.image;
+        img.alt = p.title || '';
+        imgWrap.classList.remove('hidden');
+        document.getElementById('closeModalFallbackBtn').classList.add('hidden');
+      } else {
+        imgWrap.classList.add('hidden');
+        document.getElementById('closeModalFallbackBtn').classList.remove('hidden');
+      }
+
+      const tagsWrap = document.getElementById('modalTagsWrap');
       const tagsContainer = document.getElementById('modalProjectTags');
       tagsContainer.innerHTML = '';
-      (p.tags || []).forEach(tag => {
-        const span = document.createElement('span');
-        span.className = 'px-2 py-0.5 rounded border border-[var(--border-color)] bg-[var(--surface-muted)] text-[10px] font-mono text-[var(--text-muted)]';
-        span.textContent = tag;
-        tagsContainer.appendChild(span);
-      });
+      const tags = Array.isArray(p.tags) ? p.tags : [];
+      if (tags.length) {
+        tagsWrap.classList.remove('hidden');
+        tags.forEach(tag => {
+          const span = document.createElement('span');
+          span.className = 'px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--surface-muted)] text-[10px] font-mono text-[var(--text-muted)]';
+          span.textContent = tag;
+          tagsContainer.appendChild(span);
+        });
+      } else {
+        tagsWrap.classList.add('hidden');
+      }
 
       modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.gsap) {
+        gsap.fromTo(panel, { opacity: 0, scale: 0.95, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: 'power3.out' });
+      }
       if (window.lucide) lucide.createIcons();
     }
 
-    function escapeHtml(str) {
-      if (!str) return '';
-      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    function closeProjectModal() {
+      const modal = document.getElementById('projectModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     // =========================================================================
-    // REAL-TIME PCM COMPUTATIONAL & PHYSICS CANVAS ENGINE
+    // TACTILE INTERACTIONS (Spotlight, 3D Tilt, Magnetic Buttons, Touch Ripples)
     // =========================================================================
-    let canvas, ctx;
-    let animId = null;
-    let currentSimMode = 'lissajous';
-    let simRunning = true;
-    let phase = 0;
-    let lastTime = performance.now();
-    let frameCount = 0;
-    let fps = 60;
-    let mouse = { x: null, y: null, active: false };
+    function attachTactileListeners() {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const simConfig = {
-      ratioA: 3,
-      ratioB: 2,
-      speed: 1.0,
-      trail: 0.15
-    };
+      // Spotlight & subtle 3D tilt on cards (mouse + touch)
+      document.querySelectorAll('.tactile-card').forEach(card => {
+        if (card.dataset.tactileBound) return;
+        card.dataset.tactileBound = '1';
 
-    function initPhysicsCanvas() {
-      canvas = document.getElementById('physicsCanvas');
-      if (!canvas) return;
-      ctx = canvas.getContext('2d');
+        const updatePointer = (clientX, clientY, allowTilt) => {
+          const rect = card.getBoundingClientRect();
+          const x = clientX - rect.left;
+          const y = clientY - rect.top;
+          card.style.setProperty('--mx', `${x}px`);
+          card.style.setProperty('--my', `${y}px`);
 
-      resizeCanvas();
-      window.addEventListener('resize', resizeCanvas);
+          if (allowTilt && !prefersReduced && card.classList.contains('tilt-surface')) {
+            const rx = ((y / rect.height) - 0.5) * -6;
+            const ry = ((x / rect.width) - 0.5) * 6;
+            card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+          }
+        };
 
-      // Mouse & touch handlers for interactive perturbation
-      canvas.addEventListener('mousemove', (e) => {
-        const rect = canvas.getBoundingClientRect();
-        mouse.x = e.clientX - rect.left;
-        mouse.y = e.clientY - rect.top;
-        mouse.active = true;
+        card.addEventListener('pointermove', (e) => {
+          updatePointer(e.clientX, e.clientY, e.pointerType === 'mouse');
+        });
+
+        card.addEventListener('touchstart', (e) => {
+          card.classList.add('is-touching');
+          if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY, false);
+        }, { passive: true });
+
+        card.addEventListener('touchmove', (e) => {
+          if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY, true);
+        }, { passive: true });
+
+        const resetCard = () => {
+          card.classList.remove('is-touching');
+          card.style.transform = '';
+        };
+        card.addEventListener('pointerleave', resetCard);
+        card.addEventListener('touchend', resetCard);
+        card.addEventListener('touchcancel', resetCard);
       });
-      canvas.addEventListener('mouseleave', () => {
-        mouse.active = false;
-      });
 
-      // Simulation mode group buttons
-      const modeBtns = document.querySelectorAll('.sim-mode-btn');
-      modeBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          modeBtns.forEach(b => {
-            b.classList.remove('bg-[var(--text-main)]', 'text-[var(--bg-color)]');
-            b.classList.add('text-[var(--text-muted)]');
+      // Magnetic buttons
+      if (!prefersReduced) {
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+          if (btn.dataset.magBound) return;
+          btn.dataset.magBound = '1';
+
+          btn.addEventListener('pointermove', (e) => {
+            if (e.pointerType !== 'mouse') return;
+            const rect = btn.getBoundingClientRect();
+            const dx = (e.clientX - rect.left - rect.width / 2) * 0.18;
+            const dy = (e.clientY - rect.top - rect.height / 2) * 0.18;
+            btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
           });
-          btn.classList.add('bg-[var(--text-main)]', 'text-[var(--bg-color)]');
-          btn.classList.remove('text-[var(--text-muted)]');
 
-          currentSimMode = btn.getAttribute('data-sim');
-          updateSimTelemetry();
-        });
-      });
-
-      // Controls
-      const ratioSlider = document.getElementById('ratioSlider');
-      const ratioLabel = document.getElementById('ratioLabel');
-      ratioSlider.addEventListener('input', (e) => {
-        simConfig.ratioA = parseInt(e.target.value, 10);
-        ratioLabel.textContent = `${simConfig.ratioA} : ${simConfig.ratioB}`;
-        updateSimTelemetry();
-      });
-
-      const speedSlider = document.getElementById('speedSlider');
-      const speedLabel = document.getElementById('speedLabel');
-      speedSlider.addEventListener('input', (e) => {
-        simConfig.speed = parseFloat(e.target.value);
-        speedLabel.textContent = `${simConfig.speed.toFixed(1)}x`;
-      });
-
-      const trailSlider = document.getElementById('trailSlider');
-      const trailLabel = document.getElementById('trailLabel');
-      trailSlider.addEventListener('input', (e) => {
-        simConfig.trail = parseFloat(e.target.value);
-        trailLabel.textContent = simConfig.trail < 0.1 ? 'High (Crisp)' : (simConfig.trail > 0.25 ? 'Low (Fade)' : 'Medium');
-      });
-
-      const pauseBtn = document.getElementById('simPauseBtn');
-      pauseBtn.addEventListener('click', () => {
-        simRunning = !simRunning;
-        pauseBtn.textContent = simRunning ? 'Pause' : 'Resume';
-      });
-
-      updateSimTelemetry();
-      requestAnimationFrame(renderPhysicsLoop);
-    }
-
-    function resizeCanvas() {
-      if (!canvas) return;
-      const rect = canvas.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      ctx.scale(dpr, dpr);
-    }
-
-    function updateSimTelemetry() {
-      const title = document.getElementById('canvasSimTitle');
-      const formula = document.getElementById('canvasSimFormula');
-      if (currentSimMode === 'lissajous') {
-        title.textContent = 'Lissajous Resonance Knot';
-        formula.textContent = `x = A·sin(${simConfig.ratioA}t + δ), y = B·sin(${simConfig.ratioB}t)`;
-      } else if (currentSimMode === 'standing-wave') {
-        title.textContent = 'Harmonic Standing Wave Superposition';
-        formula.textContent = `ψ(x,t) = 2A·sin(kx)·cos(ωt)`;
-      } else if (currentSimMode === 'gravity-field') {
-        title.textContent = 'Orbital Gravitational Vector Field';
-        formula.textContent = `F = -G·(M·m / r²)·r̂`;
-      }
-    }
-
-    function renderPhysicsLoop(timestamp) {
-      // Calculate FPS
-      frameCount++;
-      if (timestamp - lastTime >= 1000) {
-        fps = frameCount;
-        frameCount = 0;
-        lastTime = timestamp;
-        const fpsEl = document.getElementById('simFps');
-        if (fpsEl) fpsEl.textContent = fps;
-      }
-
-      if (simRunning) {
-        phase += 0.015 * simConfig.speed;
-        const phaseReadout = document.getElementById('simPhaseReadout');
-        if (phaseReadout) phaseReadout.textContent = (phase % (Math.PI * 2)).toFixed(2) + ' rad';
-      }
-
-      const rect = canvas.getBoundingClientRect();
-      const w = rect.width;
-      const h = rect.height;
-
-      // Dark vs light theme colors
-      const isDark = document.documentElement.classList.contains('dark');
-      const bgColor = isDark ? `rgba(18, 18, 17, ${simConfig.trail})` : `rgba(251, 250, 248, ${simConfig.trail})`;
-      const gridColor = isDark ? 'rgba(255, 255, 255, 0.04)' : 'rgba(0, 0, 0, 0.04)';
-      const accentColor = isDark ? '#ea580c' : '#c2410c';
-      const secondaryColor = isDark ? '#38bdf8' : '#0284c7';
-      const textColor = isDark ? '#a8a29e' : '#78716c';
-
-      // Clear with trail
-      ctx.fillStyle = bgColor;
-      ctx.fillRect(0, 0, w, h);
-
-      // Coordinate grid lines
-      ctx.strokeStyle = gridColor;
-      ctx.lineWidth = 1;
-      const step = 40;
-      for (let x = 0; x < w; x += step) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, h);
-        ctx.stroke();
-      }
-      for (let y = 0; y < h; y += step) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(w, y);
-        ctx.stroke();
-      }
-
-      // Draw active simulation
-      if (currentSimMode === 'lissajous') {
-        renderLissajous(w, h, accentColor, secondaryColor);
-      } else if (currentSimMode === 'standing-wave') {
-        renderStandingWaves(w, h, accentColor, secondaryColor, isDark);
-      } else if (currentSimMode === 'gravity-field') {
-        renderGravityField(w, h, accentColor, secondaryColor, isDark);
-      }
-
-      animId = requestAnimationFrame(renderPhysicsLoop);
-    }
-
-    // 1. Lissajous Resonance Knot
-    function renderLissajous(w, h, accentColor, secondaryColor) {
-      const cx = w / 2;
-      const cy = h / 2;
-      const radiusX = Math.min(w, h) * 0.38;
-      const radiusY = Math.min(w, h) * 0.34;
-      const a = simConfig.ratioA;
-      const b = simConfig.ratioB;
-
-      let delta = phase;
-      if (mouse.active && mouse.x) {
-        delta += (mouse.x - cx) * 0.005;
-      }
-
-      // Primary harmonic path
-      ctx.beginPath();
-      ctx.lineWidth = 2.2;
-      ctx.strokeStyle = accentColor;
-      for (let t = 0; t <= Math.PI * 2 + 0.05; t += 0.015) {
-        const x = cx + radiusX * Math.sin(a * t + delta);
-        const y = cy + radiusY * Math.sin(b * t);
-        if (t === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-
-      // Ghost secondary phase reflection
-      ctx.beginPath();
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = secondaryColor;
-      for (let t = 0; t <= Math.PI * 2 + 0.05; t += 0.03) {
-        const x = cx + radiusX * 0.75 * Math.sin(a * t + delta * 0.5);
-        const y = cy + radiusY * 0.75 * Math.sin(b * t);
-        if (t === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-
-      // Current particle head
-      const headX = cx + radiusX * Math.sin(a * phase + delta);
-      const headY = cy + radiusY * Math.sin(b * phase);
-      ctx.fillStyle = accentColor;
-      ctx.beginPath();
-      ctx.arc(headX, headY, 5, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // 2. Standing Wave Superposition
-    function renderStandingWaves(w, h, accentColor, secondaryColor, isDark) {
-      const cy = h / 2;
-      const amplitude = Math.min(h * 0.3, 70);
-      const nodes = simConfig.ratioA + 2;
-      const k = (Math.PI * nodes) / w;
-
-      // Equilibrium center line
-      ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.15)' : 'rgba(0, 0, 0, 0.15)';
-      ctx.lineWidth = 1;
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.moveTo(20, cy);
-      ctx.lineTo(w - 20, cy);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Envelope curves (+A, -A)
-      ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.08)';
-      ctx.beginPath();
-      for (let x = 20; x <= w - 20; x += 4) {
-        const env = Math.abs(2 * amplitude * Math.sin(k * (x - 20)));
-        if (x === 20) ctx.moveTo(x, cy - env);
-        else ctx.lineTo(x, cy - env);
-      }
-      ctx.stroke();
-
-      ctx.beginPath();
-      for (let x = 20; x <= w - 20; x += 4) {
-        const env = Math.abs(2 * amplitude * Math.sin(k * (x - 20)));
-        if (x === 20) ctx.moveTo(x, cy + env);
-        else ctx.lineTo(x, cy + env);
-      }
-      ctx.stroke();
-
-      // Active standing wave
-      ctx.lineWidth = 2.4;
-      ctx.strokeStyle = accentColor;
-      ctx.beginPath();
-      for (let x = 20; x <= w - 20; x += 3) {
-        const y = cy + 2 * amplitude * Math.sin(k * (x - 20)) * Math.cos(phase * 2);
-        if (x === 20) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-
-      // Draw node dots
-      for (let n = 0; n <= nodes; n++) {
-        const nodeX = 20 + (n * (w - 40)) / nodes;
-        ctx.fillStyle = secondaryColor;
-        ctx.beginPath();
-        ctx.arc(nodeX, cy, 3.5, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    // 3. Orbital Gravitational Vector Field
-    let orbitParticles = [];
-    function initOrbitParticles(w, h) {
-      orbitParticles = [];
-      for (let i = 0; i < 35; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const dist = Math.random() * Math.min(w, h) * 0.4 + 30;
-        orbitParticles.push({
-          angle,
-          dist,
-          speed: (Math.random() * 0.02 + 0.01) * (Math.random() > 0.5 ? 1 : -1),
-          size: Math.random() * 2 + 1.5
+          btn.addEventListener('pointerleave', () => {
+            btn.style.transform = '';
+          });
         });
       }
-    }
 
-    function renderGravityField(w, h, accentColor, secondaryColor, isDark) {
-      const cx = mouse.active ? mouse.x : w / 2;
-      const cy = mouse.active ? mouse.y : h / 2;
+      // Touch & click ripple feedback
+      document.querySelectorAll('.ripple-effect').forEach(el => {
+        if (el.dataset.rippleBound) return;
+        el.dataset.rippleBound = '1';
 
-      if (!orbitParticles.length) initOrbitParticles(w, h);
-
-      // Central gravitational attractor
-      ctx.fillStyle = accentColor;
-      ctx.beginPath();
-      ctx.arc(cx, cy, 6, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = isDark ? 'rgba(234, 88, 12, 0.25)' : 'rgba(194, 65, 12, 0.25)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.arc(cx, cy, 14, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // Orbiting test masses
-      orbitParticles.forEach(p => {
-        p.angle += p.speed * simConfig.speed;
-        const px = cx + p.dist * Math.cos(p.angle);
-        const py = cy + p.dist * 0.65 * Math.sin(p.angle); // Elliptical Keplerian orbit
-
-        ctx.fillStyle = secondaryColor;
-        ctx.beginPath();
-        ctx.arc(px, py, p.size, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Vector velocity tick
-        const vx = -Math.sin(p.angle) * 7;
-        const vy = Math.cos(p.angle) * 5;
-        ctx.strokeStyle = isDark ? 'rgba(56, 189, 248, 0.4)' : 'rgba(2, 132, 199, 0.4)';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(px, py);
-        ctx.lineTo(px + vx, py + vy);
-        ctx.stroke();
+        el.addEventListener('pointerdown', (e) => {
+          const rect = el.getBoundingClientRect();
+          const size = Math.max(rect.width, rect.height);
+          const wave = document.createElement('span');
+          wave.className = 'ripple-wave';
+          wave.style.width = wave.style.height = `${size}px`;
+          wave.style.left = `${e.clientX - rect.left - size / 2}px`;
+          wave.style.top = `${e.clientY - rect.top - size / 2}px`;
+          el.appendChild(wave);
+          setTimeout(() => wave.remove(), 650);
+        });
       });
     }
 
     // =========================================================================
-    // DOM READY & EVENT ATTACHMENTS
+    // AMBIENT MOTION GRAPHICS BACKDROP (Touch & Pointer-Reactive Silk Mesh)
+    // =========================================================================
+    function initAmbientMotionCanvas() {
+      const canvas = document.getElementById('ambientMotionCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const pointer = { x: 0.5, y: 0.35, tx: 0.5, ty: 0.35, active: false };
+      const ripples = [];
+      const nodes = [];
+      const NODE_COUNT = 26;
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function seedNodes() {
+        nodes.length = 0;
+        for (let i = 0; i < NODE_COUNT; i++) {
+          nodes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35,
+            r: Math.random() * 1.6 + 0.8
+          });
+        }
+      }
+
+      resize();
+      seedNodes();
+      window.addEventListener('resize', () => {
+        resize();
+        seedNodes();
+      });
+
+      const handlePointer = (x, y) => {
+        pointer.tx = x / Math.max(width, 1);
+        pointer.ty = y / Math.max(height, 1);
+        pointer.active = true;
+      };
+
+      window.addEventListener('pointermove', (e) => handlePointer(e.clientX, e.clientY), { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches[0]) handlePointer(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+
+      window.addEventListener('pointerdown', (e) => {
+        if (prefersReduced) return;
+        ripples.push({ x: e.clientX, y: e.clientY, radius: 6, alpha: 0.28 });
+      }, { passive: true });
+
+      let t = 0;
+      function frame() {
+        t += 0.008;
+        pointer.x += (pointer.tx - pointer.x) * 0.06;
+        pointer.y += (pointer.ty - pointer.y) * 0.06;
+
+        ctx.clearRect(0, 0, width, height);
+        const isDark = document.documentElement.classList.contains('dark');
+
+        // Soft ambient radial motion aura tracking pointer/touch
+        const gx = pointer.x * width;
+        const gy = pointer.y * height;
+        const grad = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(width, height) * 0.45);
+        if (isDark) {
+          grad.addColorStop(0, 'rgba(99, 102, 241, 0.14)');
+          grad.addColorStop(0.5, 'rgba(56, 189, 248, 0.05)');
+          grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        } else {
+          grad.addColorStop(0, 'rgba(79, 70, 229, 0.09)');
+          grad.addColorStop(0.5, 'rgba(14, 165, 233, 0.04)');
+          grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+
+        // Minimal flowing sine wave ribbons
+        const ribbonColor = isDark ? 'rgba(129, 140, 248, 0.08)' : 'rgba(79, 70, 229, 0.07)';
+        ctx.strokeStyle = ribbonColor;
+        ctx.lineWidth = 1;
+        for (let r = 0; r < 2; r++) {
+          ctx.beginPath();
+          const baseY = height * (0.28 + r * 0.36) + (pointer.y - 0.5) * 35;
+          for (let x = 0; x <= width; x += 24) {
+            const wave = Math.sin(x * 0.004 + t * (1.2 + r * 0.4) + pointer.x * 2) * (26 + r * 14);
+            const y = baseY + wave;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+
+        // Subtle drifting constellation nodes
+        const dotColor = isDark ? 'rgba(161, 161, 170, 0.25)' : 'rgba(82, 82, 91, 0.2)';
+        const lineColor = isDark ? 'rgba(129, 140, 248, 0.08)' : 'rgba(79, 70, 229, 0.07)';
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          if (!prefersReduced) {
+            n.x += n.vx;
+            n.y += n.vy;
+            if (n.x < 0 || n.x > width) n.vx *= -1;
+            if (n.y < 0 || n.y > height) n.vy *= -1;
+          }
+
+          ctx.fillStyle = dotColor;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dist = Math.hypot(n.x - m.x, n.y - m.y);
+            if (dist < 140) {
+              ctx.strokeStyle = lineColor;
+              ctx.lineWidth = (1 - dist / 140) * 0.9;
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Touch/Click shockwave rings
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.radius += 3.6;
+          rp.alpha *= 0.94;
+          ctx.strokeStyle = isDark
+            ? `rgba(129, 140, 248, ${rp.alpha.toFixed(3)})`
+            : `rgba(79, 70, 229, ${rp.alpha.toFixed(3)})`;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
+          ctx.stroke();
+          if (rp.alpha < 0.015) ripples.splice(i, 1);
+        }
+
+        if (!prefersReduced) requestAnimationFrame(frame);
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    // =========================================================================
+    // GSAP MOTION CHOREOGRAPHY & SCROLL NAV
+    // =========================================================================
+    function initMotionChoreography() {
+      if (!window.gsap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      if (window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+      }
+
+      // Hero staggered reveal
+      gsap.from('.hero-stagger', {
+        y: 16,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.055,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity'
+      });
+
+      // Scroll-triggered section reveals
+      document.querySelectorAll('.scroll-reveal').forEach(section => {
+        gsap.from(section, {
+          y: 20,
+          opacity: 0,
+          duration: 0.55,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 95%',
+            once: true
+          }
+        });
+      });
+    }
+
+    function initScrollProgressAndNav() {
+      const bar = document.getElementById('scrollProgressBar');
+      const sections = ['overview', 'milestones', 'projects', 'contact'];
+      const navPills = document.querySelectorAll('.nav-pill');
+
+      const onScroll = () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(window.scrollY / docHeight, 1) : 0;
+        bar.style.transform = `scaleX(${progress})`;
+
+        let current = 'overview';
+        sections.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            const top = el.getBoundingClientRect().top;
+            if (top <= 160) current = id;
+          }
+        });
+
+        navPills.forEach(pill => {
+          const isActive = pill.dataset.nav === current;
+          pill.classList.toggle('bg-[var(--surface-solid)]', isActive);
+          pill.classList.toggle('text-[var(--text)]', isActive);
+          pill.classList.toggle('shadow-sm', isActive);
+          pill.classList.toggle('text-[var(--text-muted)]', !isActive);
+        });
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+
+    // =========================================================================
+    // BOOTSTRAP
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('currentYear').textContent = new Date().getFullYear();
-      loadData();
-      initPhysicsCanvas();
 
-      // Modal Handlers
-      document.getElementById('closeModalBtn').addEventListener('click', () => {
-        document.getElementById('projectModal').classList.add('hidden');
-      });
-      document.getElementById('projectModal').addEventListener('click', (e) => {
-        if (e.target.id === 'projectModal') document.getElementById('projectModal').classList.add('hidden');
+      // Theme persistence
+      try {
+        const savedTheme = localStorage.getItem('divesh_theme');
+        if (savedTheme === 'light') document.documentElement.classList.remove('dark');
+        else if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('divesh_theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+        if (window.lucide) lucide.createIcons();
       });
 
-      // Search Handler
+      // Mobile drawer
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Search & reset
       const searchInput = document.getElementById('projectSearchInput');
       searchInput.addEventListener('input', (e) => {
         searchQuery = e.target.value;
         renderProjects();
+        attachTactileListeners();
       });
 
       document.getElementById('resetProjectFilterBtn').addEventListener('click', () => {
@@ -1709,16 +1269,20 @@
         searchInput.value = '';
         renderCategoryFilters();
         renderProjects();
+        attachTactileListeners();
       });
 
-      // Theme Switcher
-      const themeBtn = document.getElementById('themeToggleBtn');
-      themeBtn.addEventListener('click', () => {
-        document.documentElement.classList.toggle('dark');
-        if (window.lucide) lucide.createIcons();
+      // Modal close handlers
+      document.getElementById('closeModalBtn').addEventListener('click', closeProjectModal);
+      document.getElementById('closeModalFallbackBtn').addEventListener('click', closeProjectModal);
+      document.getElementById('projectModal').addEventListener('click', (e) => {
+        if (e.target.id === 'projectModal') closeProjectModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeProjectModal();
       });
 
-      // Contact Form: Dispatch to Local Admin Server, LocalStorage, and Supabase
+      // Contact form handler
       const contactForm = document.getElementById('contactForm');
       const statusDiv = document.getElementById('contactStatus');
       const submitBtn = document.getElementById('contactSubmitBtn');
@@ -1727,21 +1291,21 @@
         e.preventDefault();
         const name = document.getElementById('senderName').value.trim();
         const email = document.getElementById('senderEmail').value.trim();
-        const subject = document.getElementById('senderSubject').value.trim() || 'General Correspondence';
+        const subject = document.getElementById('senderSubject').value.trim() || 'Direct Message';
         const message = document.getElementById('senderMessage').value.trim();
 
         submitBtn.disabled = true;
-        submitBtn.innerHTML = `<span>Dispatching...</span>`;
+        submitBtn.innerHTML = '<span>Sending...</span>';
 
         const payload = {
+          id: 'msg_' + Date.now(),
           name,
           email,
           subject,
           message,
-          timestamp: new Date().toLocaleString()
+          timestamp: new Date().toISOString()
         };
 
-        // 1. Post to Local Admin Server
         try {
           await fetch('/api/messages', {
             method: 'POST',
@@ -1750,45 +1314,29 @@
           });
         } catch (err) {}
 
-        // 2. LocalStorage Sync
         try {
           const localMsgs = JSON.parse(localStorage.getItem('divesh_messages') || '[]');
-          payload.id = 'msg_' + Date.now();
-          payload.read = false;
           localMsgs.unshift(payload);
           localStorage.setItem('divesh_messages', JSON.stringify(localMsgs));
         } catch (err) {}
 
-        // 3. Post to Supabase Cloud
-        if (supabaseClient) {
-          try {
-            await supabaseClient.from('messages').insert([
-              { name, email, subject, message }
-            ]);
-          } catch (sbErr) {
-            console.warn('Supabase note:', sbErr);
-          }
-        }
-
-        statusDiv.className = 'p-3 rounded text-xs font-mono border border-[var(--border-color)] bg-[var(--surface-muted)] text-[var(--text-main)] block';
-        statusDiv.textContent = 'Note dispatched successfully to Divesh Kumar.';
+        statusDiv.textContent = 'Message recorded. Thank you for reaching out.';
+        statusDiv.classList.remove('hidden');
         contactForm.reset();
 
         submitBtn.disabled = false;
-        submitBtn.innerHTML = `<span>Send Note</span><i data-lucide="send" class="w-3.5 h-3.5"></i>`;
+        submitBtn.innerHTML = '<span>Send Message</span><i data-lucide="send" class="w-3.5 h-3.5"></i>';
         if (window.lucide) lucide.createIcons();
 
-        setTimeout(() => {
-          statusDiv.classList.add('hidden');
-        }, 5000);
+        setTimeout(() => statusDiv.classList.add('hidden'), 5000);
       });
 
-      // Storage event listener for real-time updates from Admin Panel
-      window.addEventListener('storage', (e) => {
-        if (e.key === 'divesh_projects' || e.key === 'divesh_profile') {
-          loadData();
-        }
-      });
+      loadData();
+      initAmbientMotionCanvas();
+      initMotionChoreography();
+      initScrollProgressAndNav();
+      attachTactileListeners();
+      if (window.lucide) lucide.createIcons();
     });
   </script>
 </body>

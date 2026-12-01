@@ -1,22 +1,11 @@
 {
   "name": "Divesh Kumar",
   "handle": "missionjee",
-  "tagline": "Student, builder, and problem solver in Class 11th (PCM)",
-  "status": "Class 11th (PCM) • Preparing for IIT-JEE",
-  "bio": "I am a high school student in Class 11th studying Physics, Chemistry, and Mathematics. Alongside academic problem solving, I build practical software tools and Android utilities using modern AI models as collaborative partners.",
-  "email": "diveshsah2@gmail.com",
+  "tagline": "",
+  "status": "",
+  "bio": "",
+  "email": "",
   "github": "https://github.com/missionjee",
-  "location": "India",
-  "education": [
-    {
-      "title": "Class 11th (PCM)",
-      "status": "Currently Studying",
-      "focus": "Physics, Chemistry, Mathematics"
-    },
-    {
-      "title": "Class 10th (CBSE)",
-      "status": "Completed",
-      "year": "2025–26"
-    }
-  ]
+  "location": "",
+  "milestones": []
 }
