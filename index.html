@@ -78,7 +78,7 @@
       color: var(--text);
       font-family: 'Inter', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
       transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
     }
 
@@ -186,6 +186,20 @@
       -webkit-text-fill-color: transparent;
     }
 
+    /* Compact thumbnail foil glint */
+    .thumb-glint::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.2) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .thumb-glint:hover::after {
+      transform: translateX(100%);
+    }
+
     /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
@@ -218,7 +232,7 @@
   <canvas id="ambientMotionCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-75 dark:opacity-85"></canvas>
 
   <!-- Floating Glass Header -->
-  <header class="sticky top-0 z-40 pt-4 px-4 sm:px-6 pointer-events-none">
+  <header class="sticky top-0 z-40 pt-4 pb-2 px-4 sm:px-6 pointer-events-none bg-gradient-to-b from-[var(--bg)] via-[var(--bg)]/85 to-transparent">
     <div class="max-w-5xl mx-auto flex items-center justify-between gap-3 pointer-events-auto glass-panel rounded-2xl px-4 py-2.5 shadow-sm">
       <!-- Monogram & Name -->
       <a href="#overview" class="flex items-center gap-3 group tactile-press focus:outline-none">
@@ -359,7 +373,7 @@
     </section>
 
     <!-- ==================== JOURNEY & MILESTONES ==================== -->
-    <section id="milestones" class="scroll-reveal space-y-8">
+    <section id="milestones" class="scroll-reveal scroll-mt-24 space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--border)] pb-5">
         <div class="space-y-1.5">
           <span class="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)] block">01 &bull; Timeline</span>
@@ -373,7 +387,7 @@
     </section>
 
     <!-- ==================== PROJECTS & UTILITIES ==================== -->
-    <section id="projects" class="scroll-reveal space-y-7">
+    <section id="projects" class="scroll-reveal scroll-mt-24 space-y-7">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[var(--border)] pb-5">
         <div class="space-y-1.5">
           <span class="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)] block">02 &bull; Directory</span>
@@ -416,7 +430,7 @@
     </section>
 
     <!-- ==================== CONTACT ==================== -->
-    <section id="contact" class="scroll-reveal space-y-8">
+    <section id="contact" class="scroll-reveal scroll-mt-24 space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--border)] pb-5">
         <div class="space-y-1.5">
           <span class="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)] block">03 &bull; Connect</span>
@@ -524,6 +538,31 @@
           </a>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== MILESTONE MEDIA MODAL (CERTIFICATE / VIDEO) ==================== -->
+  <div id="mediaModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div id="mediaModalPanel" class="tactile-card w-full max-w-3xl rounded-2xl overflow-hidden bg-[var(--surface-solid)] shadow-2xl flex flex-col max-h-[90vh]">
+      <div class="px-5 py-3.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <h3 id="mediaModalTitle" class="font-display text-sm sm:text-base font-medium text-[var(--text)] truncate">Milestone</h3>
+          <div id="mediaModalTabs" class="hidden inline-flex items-center p-0.5 rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] text-[11px] font-mono">
+            <button type="button" data-tab="certificate" class="media-tab-btn tactile-press px-2.5 py-1 rounded-md">Certificate</button>
+            <button type="button" data-tab="video" class="media-tab-btn tactile-press px-2.5 py-1 rounded-md">Video</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="mediaModalExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="tactile-press px-3 py-1.5 rounded-lg border border-[var(--border)] text-[11px] font-mono text-[var(--text-muted)] hover:text-[var(--text)] inline-flex items-center gap-1.5">
+            <span>Open</span>
+            <i data-lucide="external-link" class="w-3 h-3"></i>
+          </a>
+          <button type="button" id="closeMediaModalBtn" class="tactile-press p-1.5 rounded-lg border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]" aria-label="Close media modal">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+      <div id="mediaModalBody" class="p-4 sm:p-5 overflow-y-auto bg-[var(--bg)] flex flex-col items-center justify-center gap-3"></div>
     </div>
   </div>
 
@@ -692,32 +731,146 @@
         const num = String(index + 1).padStart(2, '0');
         const period = m.period || m.year || '';
         const status = m.status || '';
-        const subtitle = m.subtitle || m.focus || '';
-        const description = m.description || '';
-        const tags = Array.isArray(m.tags) ? m.tags : [];
+        const subtitle = m.subtitle || m.focus || m.description || '';
+        const hasCert = Boolean(m.certificate && m.certificate.trim());
+        const hasVideo = Boolean(m.video && m.video.trim());
 
         const item = document.createElement('div');
-        item.className = 'relative tactile-card rounded-2xl p-5 sm:p-6';
+        item.className = 'relative tactile-card rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-4';
+
+        const thumbHtml = hasCert ? (/\.pdf(\?|$)/i.test(m.certificate)
+          ? `<button type="button" class="btn-open-cert thumb-glint tactile-press relative w-16 h-11 sm:w-20 sm:h-14 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-muted)] overflow-hidden shrink-0 flex items-center justify-center group" title="View certificate">
+               <i data-lucide="file-text" class="w-4 h-4 text-[var(--accent)]"></i>
+             </button>`
+          : `<button type="button" class="btn-open-cert thumb-glint tactile-press relative w-16 h-11 sm:w-20 sm:h-14 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-muted)] overflow-hidden shrink-0 group" title="View certificate">
+               <img src="${escapeHtml(m.certificate)}" alt="${escapeHtml(m.title)} Certificate" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+             </button>`) : '';
+
+        const videoBtnHtml = hasVideo ? `
+          <button type="button" class="btn-open-video tactile-press ripple-effect w-10 h-10 sm:w-11 sm:h-11 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] flex items-center justify-center shrink-0 transition-colors" title="Watch showcase video" aria-label="Watch showcase video">
+            <i data-lucide="play" class="w-4 h-4 translate-x-0.5"></i>
+          </button>
+        ` : '';
+
         item.innerHTML = `
-          <span class="absolute -left-[25px] sm:-left-[33px] top-6 w-3.5 h-3.5 rounded-full border-2 border-[var(--accent)] bg-[var(--bg)]"></span>
-          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
-            <div class="space-y-1">
-              <div class="flex flex-wrap items-center gap-2.5">
-                <span class="font-mono text-[11px] text-[var(--accent)]">${num}</span>
-                <h3 class="font-display text-lg font-medium text-[var(--text)]">${escapeHtml(m.title || 'Milestone')}</h3>
-                ${status ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-[var(--accent-soft)] text-[var(--accent)]">${escapeHtml(status)}</span>` : ''}
-              </div>
-              ${subtitle ? `<p class="text-xs font-medium text-[var(--text-muted)]">${escapeHtml(subtitle)}</p>` : ''}
+          <span class="absolute -left-[25px] sm:-left-[33px] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full border-2 border-[var(--accent)] bg-[var(--bg)]"></span>
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-[11px] text-[var(--accent)]">${num}</span>
+              <h3 class="font-display text-base sm:text-lg font-medium text-[var(--text)] truncate">${escapeHtml(m.title || 'Milestone')}</h3>
+              ${status ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-[var(--accent-soft)] text-[var(--accent)]">${escapeHtml(status)}</span>` : ''}
+              ${period ? `<span class="font-mono text-[10px] text-[var(--text-subtle)]">&bull; ${escapeHtml(period)}</span>` : ''}
             </div>
-            ${period ? `<span class="font-mono text-[11px] text-[var(--text-subtle)] shrink-0">${escapeHtml(period)}</span>` : ''}
+            ${subtitle ? `<p class="text-xs text-[var(--text-muted)] truncate">${escapeHtml(subtitle)}</p>` : ''}
           </div>
-          ${description ? `<p class="text-xs text-[var(--text-muted)] leading-relaxed mt-3">${escapeHtml(description)}</p>` : ''}
-          ${tags.length ? `<div class="flex flex-wrap gap-1.5 mt-3">${tags.map(t => `<span class="px-2 py-0.5 rounded-md text-[10px] font-mono border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text-muted)]">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+
+          ${(hasCert || hasVideo) ? `
+            <div class="flex items-center gap-2.5 shrink-0">
+              ${thumbHtml}
+              ${videoBtnHtml}
+            </div>
+          ` : ''}
         `;
+
+        item.querySelector('.btn-open-cert')?.addEventListener('click', () => {
+          openMilestoneMedia(m, 'certificate');
+        });
+        item.querySelector('.btn-open-video')?.addEventListener('click', () => {
+          openMilestoneMedia(m, 'video');
+        });
+
         timeline.appendChild(item);
       });
 
       container.appendChild(timeline);
+    }
+
+    function extractYoutubeId(url) {
+      if (!url) return null;
+      const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      return match ? match[1] : null;
+    }
+
+    function buildMediaPreviewHtml(type, title, url) {
+      if (type === 'video') {
+        const ytId = extractYoutubeId(url);
+        if (ytId) {
+          return `
+            <div class="w-full aspect-video rounded-xl overflow-hidden border border-[var(--border)] bg-black">
+              <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/${escapeHtml(ytId)}?autoplay=1&rel=0" title="${escapeHtml(title)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+          `;
+        }
+        return `
+          <div class="w-full aspect-video rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--surface-muted)] flex flex-col items-center justify-center p-6 text-center space-y-2">
+            <i data-lucide="video" class="w-8 h-8 text-[var(--accent)]"></i>
+            <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-[var(--text)] underline">Open video link</a>
+          </div>
+        `;
+      }
+      if (/\.pdf(\?|$)/i.test(url)) {
+        return `<iframe src="${escapeHtml(url)}" class="w-full h-[65vh] rounded-xl border border-[var(--border)] bg-white" title="${escapeHtml(title)}"></iframe>`;
+      }
+      return `<img src="${escapeHtml(url)}" alt="${escapeHtml(title)}" class="max-h-[68vh] w-auto rounded-xl border border-[var(--border)] shadow-lg object-contain" />`;
+    }
+
+    function openMilestoneMedia(m, initialType) {
+      const modal = document.getElementById('mediaModal');
+      const panel = document.getElementById('mediaModalPanel');
+      const titleEl = document.getElementById('mediaModalTitle');
+      const tabsWrap = document.getElementById('mediaModalTabs');
+      const extLink = document.getElementById('mediaModalExternalLink');
+      const body = document.getElementById('mediaModalBody');
+
+      const hasCert = Boolean(m.certificate && m.certificate.trim());
+      const hasVideo = Boolean(m.video && m.video.trim());
+
+      titleEl.textContent = m.title || 'Milestone';
+
+      const renderTab = (type) => {
+        const url = type === 'video' ? m.video : m.certificate;
+        document.querySelectorAll('.media-tab-btn').forEach(btn => {
+          const active = btn.dataset.tab === type;
+          btn.classList.toggle('bg-[var(--surface-solid)]', active);
+          btn.classList.toggle('text-[var(--text)]', active);
+          btn.classList.toggle('shadow-sm', active);
+          btn.classList.toggle('text-[var(--text-muted)]', !active);
+        });
+
+        body.innerHTML = buildMediaPreviewHtml(type, m.title || 'Milestone', url);
+        if (m.description) {
+          const note = document.createElement('p');
+          note.className = 'text-xs text-[var(--text-muted)] text-center max-w-xl leading-relaxed';
+          note.textContent = m.description;
+          body.appendChild(note);
+        }
+
+        extLink.href = url;
+        extLink.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      };
+
+      if (hasCert && hasVideo) {
+        tabsWrap.classList.remove('hidden');
+        tabsWrap.querySelector('[data-tab="certificate"]').onclick = () => renderTab('certificate');
+        tabsWrap.querySelector('[data-tab="video"]').onclick = () => renderTab('video');
+      } else {
+        tabsWrap.classList.add('hidden');
+      }
+
+      renderTab(initialType);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.gsap) {
+        gsap.fromTo(panel, { opacity: 0, scale: 0.95, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: 'power3.out' });
+      }
+    }
+
+    function closeMediaModal() {
+      const modal = document.getElementById('mediaModal');
+      document.getElementById('mediaModalBody').innerHTML = '';
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     function renderCategoryFilters() {
@@ -1278,8 +1431,15 @@
       document.getElementById('projectModal').addEventListener('click', (e) => {
         if (e.target.id === 'projectModal') closeProjectModal();
       });
+      document.getElementById('closeMediaModalBtn').addEventListener('click', closeMediaModal);
+      document.getElementById('mediaModal').addEventListener('click', (e) => {
+        if (e.target.id === 'mediaModal') closeMediaModal();
+      });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeProjectModal();
+        if (e.key === 'Escape') {
+          closeProjectModal();
+          closeMediaModal();
+        }
       });
 
       // Contact form handler
